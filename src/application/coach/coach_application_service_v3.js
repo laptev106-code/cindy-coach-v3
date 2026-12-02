@@ -299,7 +299,7 @@
         ownership: currentWorkoutOverride?.ownership || own,
         sessionType: currentWorkoutOverride?.sessionType || 'STANDARD',
         invalid: false,
-        equipment: { ...clone(currentWorkoutOverride?.equipment || currentConfig.equipment || {}), ...(state.baselineRecordId ? { pullupBar: true } : {}) },
+        equipment: { ...clone(currentWorkoutOverride?.equipment || currentConfig.equipment || {}), ...(state.baselineRecordId && !(currentConfig.profile && currentConfig.profile.equipmentConfigured) ? { pullupBar: true } : {}) },
         restrictions: clone(currentWorkoutOverride?.restrictions || currentConfig.userRestrictions || {}),
         measurementContractVersion: buildMeasurementContract(currentWorkoutOverride?.mode || null, currentWorkoutOverride?.formatPolicy || null).version,
         source: clone(currentWorkoutOverride?.source || currentConfig.pendingSource || null)
@@ -321,8 +321,9 @@
         decisionTimezone: clockPort.timezone(),
         releaseManifest: clone(releaseManifest),
         measurementContract: buildMeasurementContract(currentWorkout.mode, currentWorkout.formatPolicy),
-        equipment: { ...clone(currentWorkout.equipment || {}), ...(state.baselineRecordId ? { pullupBar: true } : {}) },
+        equipment: { ...clone(currentWorkout.equipment || {}), ...(state.baselineRecordId && !(currentConfig.profile && currentConfig.profile.equipmentConfigured) ? { pullupBar: true } : {}) },
         restrictions: clone(currentWorkout.restrictions || {}),
+        limitingAreaSlot: currentConfig.limitingAreaSlot || null,
         baselineAuthority: overrides.baselineAuthorityOverride != null ? Boolean(overrides.baselineAuthorityOverride) : baselineAuthorized(),
         baselineComposition: clone((state.preparedSpec && state.preparedSpec.composition) || (currentWorkout.composition || [])),
         interventionWindow
@@ -583,12 +584,13 @@
         parentRecordId
       } : null;
 
-      // The first post-test personalization is an initial calibration step,
-      // not a causal intervention that needs a Level-B response period.
-      // Do not leave the Coach blocked on an unsupported VARIANT response envelope.
-      state.pendingIntervention = null;
-      markCoachOwned(spec, afterConfig);
+      // Open Level-B response verification for supported interventions (COUNT, ROUNDS, DURATION, ORDER_CHANGE)
+      // so the Coach can detect drops below 85% retention and roll back excessive load.
+      // Leave null for starter personalization and unsupported VARIANT/ROTATION envelopes.
       const starterApply = Boolean(readinessState.phase === 'STARTER_READY' || (spec && spec.provenance && spec.provenance.decisionBranch === 'STARTER_PERSONALIZATION'));
+      const levelBSupported = Boolean(intervention && ['COUNT', 'ROUNDS', 'DURATION', 'ORDER_CHANGE'].includes(intervention.interventionType));
+      state.pendingIntervention = (!starterApply && levelBSupported) ? intervention : null;
+      markCoachOwned(spec, afterConfig);
       if (starterApply) state.starterApplied = true;
       persistState();
       renderPort.refresh({ markers: true });
@@ -611,13 +613,18 @@
       ) ? clone(result.workoutSpec) : null;
       if (!frozenSpec) return null;
       if (!baselineAuthorizedAtStart) {
-        if (state.starterApplied) {
-          const canonicalCurrent = relevantConfigSnapshot();
-          if (canonicalCurrent && Array.isArray(canonicalCurrent.composition) && canonicalCurrent.composition.length >= 3) {
-            frozenSpec.composition = clone(canonicalCurrent.composition);
-          }
+        // Adaptations require explicit user confirmation via apply(). Starting from Workout
+        // without apply() must execute the athlete's configured workout cleanly with EXACT fidelity.
+        const canonicalCurrent = relevantConfigSnapshot();
+        if (canonicalCurrent && Array.isArray(canonicalCurrent.composition) && canonicalCurrent.composition.length >= 3) {
+          frozenSpec.composition = clone(canonicalCurrent.composition);
+          frozenSpec.mode = canonicalCurrent.mode || frozenSpec.mode;
+          frozenSpec.plannedSeconds = canonicalCurrent.mode === 'rounds' ? null : Number(canonicalCurrent.minutes || 20) * 60;
+          frozenSpec.target = canonicalCurrent.mode === 'time' ? 0 : Number(canonicalCurrent.target || 0);
+          frozenSpec.targetRounds = canonicalCurrent.mode === 'time' ? null : Number(canonicalCurrent.target || 0);
+          frozenSpec.decisionMode = 'PRESERVE';
         }
-        if (frozenSpec.sessionPurpose === 'REPEAT' || state.starterApplied) {
+        if (frozenSpec.sessionPurpose === 'REPEAT' || state.starterApplied || frozenSpec.decisionMode === 'PRESERVE') {
           frozenSpec.sessionPurpose = 'STANDARD';
         }
       }

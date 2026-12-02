@@ -364,6 +364,10 @@
       completedRounds: int(actualExecution.rounds, int(raw.rounds, null)),
       actualDurationSeconds: num(actualExecution.durationSeconds, num(raw.duration)),
     };
+    const rawRpe = str(actualExecution.subjectiveRpe || raw.subjectiveRpe || (v3 && v3.subjectiveRpe), '').trim().toUpperCase();
+    const subjectiveRpe = ['EASY', 'MODERATE', 'HARD'].includes(rawRpe) ? rawRpe : null;
+    const limitingAreaSlot = str(actualExecution.limitingAreaSlot || raw.limitingAreaSlot || (v3 && v3.limitingAreaSlot), '') || null;
+    const limitingExerciseId = str(actualExecution.limitingExerciseId || raw.limitingExerciseId || (v3 && v3.limitingExerciseId), '') || null;
     const record = {
       id: str(raw.id, hash({ completedAt: raw.completedAt, rounds: raw.rounds, duration: raw.duration, composition })),
       valid: raw.valid !== false && !(v3 && v3.valid === false),
@@ -391,6 +395,9 @@
       claimConfounders: arr(v3 && v3.claimConfounders).map(String),
       performanceMetrics: { ...pm, lapProfile: lapProfile({ actualExecution }) },
       actualExecution,
+      subjectiveRpe,
+      limitingAreaSlot,
+      limitingExerciseId,
       source: clone(raw.source || null),
       provenance: snap.provenance,
       contextFingerprint: snap.contextFingerprint,
@@ -607,7 +614,12 @@
       // first calibration decision.
       pacePattern = paceProfiles[0].pattern || 'OBSERVED';
     }
-    return { state: direction, values, median: base, recentMedian, direction, pacePattern, paceProfiles };
+    const rpeList = trend.slice(-2).map(r => r && r.subjectiveRpe).filter(Boolean);
+    const recentRpe = rpeList.length ? (rpeList[rpeList.length - 1] === 'HARD' || rpeList.filter(x => x === 'HARD').length >= 2 ? 'HARD' : rpeList[rpeList.length - 1]) : 'UNKNOWN';
+    const limiterRecord = [...trend].reverse().find(r => r && (r.limitingAreaSlot || r.limitingExerciseId)) || null;
+    const observedLimitingSlot = limiterRecord && limiterRecord.limitingAreaSlot || null;
+    const observedLimitingExerciseId = limiterRecord && limiterRecord.limitingExerciseId || null;
+    return { state: direction, values, median: base, recentMedian, direction, pacePattern, paceProfiles, recentRpe, observedLimitingSlot, observedLimitingExerciseId };
   }
 
   function buildReadinessContext(input, views, lastRecord, performanceState = null) {
@@ -617,9 +629,14 @@
     const alerts = views.ContextAlerts.slice();
     if (gap != null && gap >= PARAM.REENTRY_GAP_DAYS) alerts.push('reentry_gap');
     if (lastRecord && lastRecord.actualExecution && ['manual', 'system'].includes(lastRecord.actualExecution.endedBy)) alerts.push('recent_early_stop');
+    const latestRpe = (lastRecord && lastRecord.subjectiveRpe) || (performanceState && performanceState.recentRpe) || 'UNKNOWN';
+    if (latestRpe === 'HARD') alerts.push('high_perceived_exertion');
+    const observedLimitingSlot = (lastRecord && lastRecord.limitingAreaSlot) || (performanceState && performanceState.observedLimitingSlot) || null;
+    const observedLimitingExerciseId = (lastRecord && lastRecord.limitingExerciseId) || (performanceState && performanceState.observedLimitingExerciseId) || null;
+    const fatigueHigh = Boolean(latestRpe === 'HARD' || (performanceState && (performanceState.state === 'DECLINING' || performanceState.pacePattern === 'DECELERATING')));
     const uniqueDays = uniqueSorted(views.TrendCohort.map(r => r.trainingDayId).filter(Boolean));
-    const exerciseVariationAllowed = uniqueDays.length >= 3 && performanceState && ['IMPROVING', 'STABLE'].includes(performanceState.state) && !['DECELERATING'].includes(performanceState.pacePattern);
-    return { gapDays: gap, alerts: uniqueSorted(alerts), externalCaution: alerts.includes('external_caution'), externalAnomaly: alerts.includes('external_anomaly'), pacePattern: performanceState && performanceState.pacePattern || 'UNKNOWN', exerciseVariationAllowed: Boolean(exerciseVariationAllowed) };
+    const exerciseVariationAllowed = uniqueDays.length >= 3 && performanceState && ['IMPROVING', 'STABLE'].includes(performanceState.state) && !['DECELERATING'].includes(performanceState.pacePattern) && latestRpe !== 'HARD';
+    return { gapDays: gap, alerts: uniqueSorted(alerts), externalCaution: alerts.includes('external_caution'), externalAnomaly: alerts.includes('external_anomaly'), pacePattern: performanceState && performanceState.pacePattern || 'UNKNOWN', recentRpe: latestRpe, fatigueHigh, observedLimitingSlot, observedLimitingExerciseId, exerciseVariationAllowed: Boolean(exerciseVariationAllowed) };
   }
 
   function buildConfidenceProfile(views, contract, intervention) {
@@ -720,7 +737,12 @@
   function hardFilterCandidate(candidate, input, baseSpec) {
     if (!candidate) return { valid: false, reasons: ['null_candidate'] };
     if (candidate.candidateType === 'ROTATION' && candidate.resultingComposition) {
-      return { valid: true, reasons: [], composition: normalizeComposition(candidate.resultingComposition) };
+      const rotComp = normalizeComposition(candidate.resultingComposition);
+      const equip = activeEquipment(input);
+      if (rotComp.length < PARAM.MIN_EXERCISES) return { valid: false, reasons: ['structural_minimum'] };
+      if (rotComp.some(x => explicitExcluded(input, x) || restrictionBlocks(input, x))) return { valid: false, reasons: ['restriction_or_exclusion'] };
+      if (!equipmentAllows(input.exerciseMatrix, rotComp, equip)) return { valid: false, reasons: ['equipment'] };
+      return { valid: true, reasons: [], composition: rotComp };
     }
     if (candidate.magnitude !== 1 && candidate.candidateType !== 'REENTRY') return { valid: false, reasons: ['magnitude'] };
     if (candidate.candidateType === 'ADD_4TH' && baseSpec.composition.length >= 4) return { valid: false, reasons: ['fourth_exists'] };
@@ -893,7 +915,45 @@
     return candidate.reason || `${candidate.candidateType} candidate`;
   }
 
-  function candidateDomains(candidate, objective, goalState, views, readiness) {
+  const CANONICAL_STEP_BASE = Object.freeze({ pull: 5, push: 10, squat: 15, abs: 15, dip: 8, burpee: 5 });
+
+  function physiologicalRank(candidate, objective, views, readiness, baseSpec) {
+    if (!candidate || !baseSpec || !Array.isArray(baseSpec.composition)) return 0;
+    const comp = baseSpec.composition;
+    const slot = candidate.targetSlot ? comp.find(x => x.slotId === candidate.targetSlot) : null;
+    const latest = views && Array.isArray(views.TrendCohort) && views.TrendCohort.length ? views.TrendCohort[views.TrendCohort.length - 1] : null;
+    const prevSlots = new Set(arr(latest && latest.provenance && latest.provenance.appliedLevers).length && latest.provenance.fromComposition
+      ? comp.filter((c, i) => latest.provenance.fromComposition[i] && c.count !== latest.provenance.fromComposition[i].count).map(c => c.slotId)
+      : []);
+
+    if (objective === 'PROGRESS_CAPACITY') {
+      if (candidate.candidateType === 'COUNT' && slot) {
+        const base = CANONICAL_STEP_BASE[slot.exerciseId] || 10;
+        const normRatio = Math.round((Math.max(1, Number(slot.count || base)) / base) * 1000);
+        // Bring up lagging muscle groups first; on equal normalized ratio prefer larger-base exercises (+6.7% squat over +20% pull).
+        const balanceGain = 10000 - Math.min(9999, normRatio);
+        const antiRepeat = prevSlots.has(slot.slotId) ? 0 : 1;
+        const gentleStep = Math.min(30, base);
+        return 100000000 + (antiRepeat * 1000000) + (balanceGain * 100) + gentleStep;
+      }
+      if (candidate.candidateType === 'ROUNDS') return 50000000;
+      if (candidate.candidateType === 'DURATION') return 40000000;
+      return 10000000;
+    }
+
+    if (objective === 'REDUCE_LOCAL_STRESS') {
+      const targetMatch = readiness && (
+        (readiness.observedLimitingSlot && slot && slot.slotId === readiness.observedLimitingSlot) ||
+        (readiness.observedLimitingExerciseId && slot && slot.exerciseId === readiness.observedLimitingExerciseId)
+      ) ? 1 : 0;
+      const typeScore = candidate.candidateType === 'COUNT' && candidate.delta < 0 ? 3 : candidate.candidateType === 'VARIANT' ? 2 : 1;
+      const stressOrder = slot ? ({ pull: 5, dip: 4, burpee: 4, push: 3, squat: 2, abs: 1 }[slot.exerciseId] || 2) : 0;
+      return (targetMatch * 1000) + (typeScore * 100) + stressOrder;
+    }
+    return 0;
+  }
+
+  function candidateDomains(candidate, objective, goalState, views, readiness, baseSpec = null) {
     const primary = objective === 'PROGRESS_CAPACITY' || objective === 'REDUCE_LOCAL_STRESS' || objective === 'CORRECT_STRUCTURAL_BALANCE';
     const recentPaces = arr(views && views.TrendCohort).slice(-3).map(r => r.performanceMetrics && r.performanceMetrics.lapProfile).filter(x => x && x.valid);
     const negativeSplitPace = recentPaces.length >= 2 && recentPaces.filter(x => x.slowdownRatio != null && x.slowdownRatio <= 0.95).length >= Math.ceil(recentPaces.length / 2);
@@ -908,14 +968,15 @@
       structuralFit: candidate.structuralFit === 'SATISFIES_REQUIREMENT' ? 1 : 0,
       exposureFit: candidate.exposureFit === 'REDUCES_EXPLICIT_CONCENTRATION' ? 1 : 0,
       progressionModeFit: accelVariation ? (candidate.candidateType === 'VARIANT' ? 1 : 0) : 0,
+      physiologicalBalance: physiologicalRank(candidate, objective, views, readiness, baseSpec),
       candidateId: candidate.id,
     };
   }
 
-  function compareCandidates(a, b, objective, goalState, views, readiness) {
-    const da = candidateDomains(a, objective, goalState, views, readiness);
-    const db = candidateDomains(b, objective, goalState, views, readiness);
-    const keys = ['objectiveSufficiency', 'smallestChange', 'confounder', 'evidenceClass', 'contextCompatibility', 'goalAlignment', 'structuralFit', 'exposureFit', 'progressionModeFit'];
+  function compareCandidates(a, b, objective, goalState, views, readiness, baseSpec = null) {
+    const da = candidateDomains(a, objective, goalState, views, readiness, baseSpec);
+    const db = candidateDomains(b, objective, goalState, views, readiness, baseSpec);
+    const keys = ['objectiveSufficiency', 'smallestChange', 'confounder', 'evidenceClass', 'contextCompatibility', 'goalAlignment', 'structuralFit', 'exposureFit', 'progressionModeFit', 'physiologicalBalance'];
     for (const k of keys) {
       if (da[k] !== db[k]) return db[k] - da[k];
     }
@@ -942,6 +1003,10 @@
     const observedRounds = Number.isFinite(completedRounds) ? completedRounds : Number(baseline.actualExecution.rounds || 0);
     if (!Number.isFinite(observedRounds) || observedRounds < 1) { return null; }
 
+    const plannedMinutes = Math.max(1, Number(baseline.plannedSeconds || (baseline.actualExecution && baseline.actualExecution.durationSeconds) || 600) / 60);
+    const roundRate = observedRounds / plannedMinutes;
+    const baselineFatigued = Boolean((performanceState && performanceState.pacePattern === 'DECELERATING') || baseline.subjectiveRpe === 'HARD' || roundRate < 0.40);
+
     const composition = normalizeComposition(input.currentWorkout && input.currentWorkout.composition);
     const candidateSlots = composition.filter(item => ['pull', 'push'].includes(item.exerciseId));
     const orderedSlots = candidateSlots.sort((a, b) => (a.exerciseId === 'pull' ? -1 : 1) - (b.exerciseId === 'pull' ? -1 : 1) || String(a.slotId).localeCompare(String(b.slotId)));
@@ -953,16 +1018,24 @@
       const usable = neighbors.filter(v => v.coachEligibility !== false && !explicitExcluded(input, { exerciseId: item.exerciseId, variantId: v.id }) && !restrictionBlocks(input, { exerciseId: item.exerciseId, variantId: v.id }) && equipmentAllows(input.exerciseMatrix, [{ exerciseId: item.exerciseId, variantId: v.id }], { ...(activeEquipment(input) || {}), pullupBar: true }));
       if (!usable.length) { continue; }
 
-      // The first post-test change is an exercise-variation step, not a
-      // workload increase. Prefer an equal-difficulty alternative so the
-      // test result is not turned into an unsupported jump in load.
       const currentDifficulty = Number(currentVariant.difficulty || 0);
-      const target = usable.slice().sort((a, b) => {
-        const da = Math.abs(Number(a.difficulty || 0) - currentDifficulty);
-        const db = Math.abs(Number(b.difficulty || 0) - currentDifficulty);
-        const sameA = Number(a.difficulty || 0) === currentDifficulty ? 0 : 1;
-        const sameB = Number(b.difficulty || 0) === currentDifficulty ? 0 : 1;
-        return sameA - sameB || da - db || String(a.id).localeCompare(String(b.id));
+      let pool = usable;
+      if (baselineFatigued) {
+        const regressions = usable.filter(v => Number(v.difficulty || 0) < currentDifficulty);
+        if (regressions.length) pool = regressions;
+      }
+      // Prefer a close or joint-friendly alternative before jumping to harder grips on equal distance.
+      const target = pool.slice().sort((a, b) => {
+        const va = Number(a.difficulty || 0), vb = Number(b.difficulty || 0);
+        if (baselineFatigued && roundRate < 0.25) return va - vb || String(a.id).localeCompare(String(b.id));
+        if (baselineFatigued) return vb - va || String(a.id).localeCompare(String(b.id));
+        const da = Math.abs(va - currentDifficulty);
+        const db = Math.abs(vb - currentDifficulty);
+        const sameA = va === currentDifficulty ? 0 : 1;
+        const sameB = vb === currentDifficulty ? 0 : 1;
+        const gentleA = va <= currentDifficulty ? 0 : 1;
+        const gentleB = vb <= currentDifficulty ? 0 : 1;
+        return sameA - sameB || da - db || gentleA - gentleB || String(a.id).localeCompare(String(b.id));
       })[0];
       if (!target || target.id === currentVariant.id) { continue; }
       return {
@@ -985,6 +1058,10 @@
   }
 
   function smartBiomechanicalRotationCandidate(input, views, performanceState, readiness, goalState) {
+    if (readiness && (readiness.fatigueHigh || readiness.recentRpe === 'HARD')) return null;
+    if (performanceState && ['DECLINING'].includes(performanceState.state)) return null;
+    if (performanceState && ['DECELERATING'].includes(performanceState.pacePattern)) return null;
+
     const history = arr(views && views.HistoryContext).filter(r => r && r.valid !== false);
     if (!history.length) return null;
 
@@ -997,19 +1074,19 @@
     const weightKg = Number(profile.weightKg || 75);
     const heightCm = Number(profile.heightCm || 175);
     const equip = activeEquipment(input) || {};
-    const hasPullupBar = Boolean(equip.pullupBar || input.baselineRecordId || (lastSession && (lastSession.sessionType === 'BASELINE' || (lastSession.v3 && lastSession.v3.sessionPurpose === 'BASELINE'))));
+    const hasPullupBar = Boolean(equip.pullupBar !== false && (equip.pullupBar || input.baselineRecordId || (lastSession && (lastSession.sessionType === 'BASELINE' || (lastSession.v3 && lastSession.v3.sessionPurpose === 'BASELINE')))));
     const hasParallelBars = Boolean(equip.parallelBars);
 
     // Current composition slots
     const currentComp = normalizeComposition(input.currentWorkout && input.currentWorkout.composition);
     if (!currentComp.length) return null;
 
-    // Extract variants used in the last session
-    const lastComp = normalizeComposition(
-      (lastSession.v3 && lastSession.v3.plannedSpecSnapshot && lastSession.v3.plannedSpecSnapshot.composition) ||
-      lastSession.composition ||
-      []
-    );
+    // Prefer actual performed exercise variants over planned defaults so manual swaps are respected.
+    const actualLastComp = (lastSession.actualExecution && Array.isArray(lastSession.actualExecution.composition) && lastSession.actualExecution.composition.length)
+      ? lastSession.actualExecution.composition
+      : (Array.isArray(lastSession.composition) && lastSession.composition.length ? lastSession.composition : null);
+    const plannedLastComp = lastSession.v3 && lastSession.v3.plannedSpecSnapshot && lastSession.v3.plannedSpecSnapshot.composition;
+    const lastComp = normalizeComposition(actualLastComp || plannedLastComp || []);
     const lastVariantBySlot = {};
     lastComp.forEach(item => {
       if (item && item.exerciseId) {
@@ -1053,6 +1130,12 @@
     const rotationNotes = [];
     let selectedPullVariant = null;
 
+    const cycleAllowed = (baseType, cycle) => cycle.filter(vid =>
+      !explicitExcluded(input, { exerciseId: baseType, variantId: vid }) &&
+      !restrictionBlocks(input, { exerciseId: baseType, variantId: vid }) &&
+      equipmentAllows(input.exerciseMatrix, [{ exerciseId: baseType, variantId: vid }], { ...equip, ...(hasPullupBar ? { pullupBar: true } : {}) })
+    );
+
     currentComp.forEach((slotItem, index) => {
       const baseType = slotItem.exerciseId;
       const lastVariant = lastVariantBySlot[baseType] || slotItem.variantId || (input.exerciseMatrix && input.exerciseMatrix.baseDefaults && input.exerciseMatrix.baseDefaults[baseType]);
@@ -1060,15 +1143,16 @@
       let note = '';
 
       if (baseType === 'pull') {
-        const cycle = hasPullupBar ? PULL_CYCLE_BAR : PULL_CYCLE_NO_BAR;
-        let lastIdx = cycle.indexOf(lastVariant);
+        const cycle = cycleAllowed(baseType, hasPullupBar ? PULL_CYCLE_BAR : PULL_CYCLE_NO_BAR);
+        const activeCycle = cycle.length ? cycle : (hasPullupBar ? PULL_CYCLE_BAR : PULL_CYCLE_NO_BAR);
+        let lastIdx = activeCycle.indexOf(lastVariant);
         if (lastIdx < 0) {
-          if (lastVariant && lastVariant.includes('supinated')) lastIdx = cycle.indexOf('pull_supinated');
-          else if (lastVariant && lastVariant.includes('neutral')) lastIdx = cycle.indexOf('pull_neutral');
-          else if (lastVariant && lastVariant.includes('pronated')) lastIdx = cycle.indexOf('pull_pronated');
+          if (lastVariant && lastVariant.includes('supinated')) lastIdx = activeCycle.indexOf('pull_supinated');
+          else if (lastVariant && lastVariant.includes('neutral')) lastIdx = activeCycle.indexOf('pull_neutral');
+          else if (lastVariant && lastVariant.includes('pronated')) lastIdx = activeCycle.indexOf('pull_pronated');
         }
-        const nextIdx = (lastIdx >= 0) ? (lastIdx + 1) % cycle.length : 0;
-        nextVariantId = cycle[nextIdx];
+        const nextIdx = (lastIdx >= 0) ? (lastIdx + 1) % activeCycle.length : 0;
+        nextVariantId = activeCycle[nextIdx];
         selectedPullVariant = nextVariantId;
 
         if (nextVariantId === 'pull_supinated') {
@@ -1079,10 +1163,11 @@
           note = 'Тяга: прямой хват (базовая проработка широчайших)';
         }
       } else if (baseType === 'push') {
-        let allowedPushCycle = PUSH_CYCLE.slice();
+        let allowedPushCycle = cycleAllowed(baseType, PUSH_CYCLE);
         if (age >= 45) {
-          allowedPushCycle = allowedPushCycle.filter(v => !v.includes('bench_dip'));
+          allowedPushCycle = allowedPushCycle.filter(v => !v.includes('bench_dip') && v !== 'push_parallel_bar_dip');
         }
+        if (!allowedPushCycle.length) allowedPushCycle = ['push_classic'];
         let lastIdx = allowedPushCycle.indexOf(lastVariant);
         if (lastIdx < 0) {
           if (lastVariant && lastVariant.includes('narrow')) lastIdx = allowedPushCycle.indexOf('push_narrow');
@@ -1103,7 +1188,8 @@
           note = 'Жим: классические отжимания (базовый горизонт)';
         }
       } else if (baseType === 'squat') {
-        const cycle = SQUAT_CYCLE;
+        const filteredSquat = cycleAllowed(baseType, SQUAT_CYCLE);
+        const cycle = filteredSquat.length ? filteredSquat : SQUAT_CYCLE;
         let lastIdx = cycle.indexOf(lastVariant);
         if (lastIdx < 0) {
           if (lastVariant && (lastVariant.includes('lunge') || lastVariant.includes('split'))) lastIdx = cycle.indexOf('squat_reverse_lunge');
@@ -1122,11 +1208,12 @@
         }
       } else if (baseType === 'abs') {
         const isPullPronated = selectedPullVariant && selectedPullVariant.includes('pronated');
+        const allowedAbs = cycleAllowed(baseType, ABS_CYCLE);
         if (isPullPronated) {
           nextVariantId = (lastVariant === 'abs_reverse_crunch') ? 'abs_controlled_curlup' : 'abs_reverse_crunch';
           note = 'Кор: партер (защита предплечий и хвата от переутомления)';
         } else {
-          const cycle = ABS_CYCLE;
+          const cycle = allowedAbs.length ? allowedAbs : ABS_CYCLE;
           const lastIdx = cycle.indexOf(lastVariant);
           const nextIdx = (lastIdx >= 0) ? (lastIdx + 1) % cycle.length : 0;
           nextVariantId = cycle[nextIdx];
@@ -1138,10 +1225,13 @@
 
       const vMeta = matrixVariant(input.exerciseMatrix, nextVariantId);
       const vDiff = Number(vMeta && vMeta.difficulty || anchorDifficulty[baseType] || 50);
+      const curMeta = matrixVariant(input.exerciseMatrix, lastVariant);
       const cAnchor = anchorDifficulty[baseType] || 50;
-      let rawBaseReps = baseAnchorReps[baseType] || 10;
-      if (baseType === 'pull') rawBaseReps = Math.max(2, Math.round(rawBaseReps * pullWeightScale));
-      else if (baseType === 'push' || baseType === 'squat') rawBaseReps = Math.max(2, Math.round(rawBaseReps * leverageScale));
+      const curDiff = Number(curMeta && curMeta.difficulty || cAnchor);
+      const currentSlotCount = Math.max(1, Number(slotItem.count || baseAnchorReps[baseType] || 10));
+      let rawBaseReps = Math.max(1, Math.round(currentSlotCount * (curDiff / cAnchor)));
+      if (baseType === 'pull' && pullWeightScale < 1 && rawBaseReps >= 5) rawBaseReps = Math.max(2, Math.round(rawBaseReps * pullWeightScale));
+      else if ((baseType === 'push' || baseType === 'squat') && leverageScale !== 1 && currentSlotCount === (baseAnchorReps[baseType] || 10)) rawBaseReps = Math.max(2, Math.round(rawBaseReps * leverageScale));
 
       const scaledReps = Math.max(1, Math.round(rawBaseReps * (cAnchor / vDiff)));
 
@@ -1225,6 +1315,7 @@
     if (input.currentWorkout && input.currentWorkout.invalid) return 'REDUCE_LOCAL_STRESS';
     if (performanceState.state === 'DECLINING') return 'REDUCE_LOCAL_STRESS';
     if (performanceState.pacePattern === 'DECELERATING' && performanceState.state !== 'IMPROVING') return 'REDUCE_LOCAL_STRESS';
+    if (readiness && readiness.recentRpe === 'HARD') return 'REDUCE_LOCAL_STRESS';
     if (input.programContext && input.programContext.requiredExerciseCount && Number(input.programContext.requiredExerciseCount) > normalizeComposition(input.currentWorkout.composition).length) return 'CORRECT_STRUCTURAL_BALANCE';
     if (performanceState.state === 'IMPROVING' && goalState.supportStatus === 'SUPPORTED') return 'PROGRESS_CAPACITY';
     if (goalState.supportStatus === 'SUPPORTED' && views.TrendCohort.length >= 3 && strictDays(views.TrendCohort) >= 3) return 'PROGRESS_CAPACITY';
@@ -1255,11 +1346,31 @@
         }
       });
     } else if (objective === 'REDUCE_LOCAL_STRESS') {
-      const negative = views.TrendCohort.slice(-3);
-      const limiting = input.limitingAreaSlot || (input.currentWorkout && input.currentWorkout.limitingAreaSlot) || null;
-      if (limiting) {
-        const item = composition.find(x => x.slotId === limiting);
-        if (item && item.count > 1) candidates.push({ candidateType: 'COUNT', targetSlot: item.slotId, delta: -1, magnitude: 1, evidenceClass: 'PRIMARY', goalAlignment, structuralFit: 'NEUTRAL', exposureFit: 'NEUTRAL', reason: `reduce:${item.exerciseId}` });
+      const explicitLimiting = input.limitingAreaSlot || (input.currentWorkout && input.currentWorkout.limitingAreaSlot) || (readiness && readiness.observedLimitingSlot) || null;
+      const limitingExId = (readiness && readiness.observedLimitingExerciseId) || null;
+      const explicitTarget = composition.find(x => x.slotId === explicitLimiting || x.exerciseId === explicitLimiting || (limitingExId && x.exerciseId === limitingExId)) || null;
+      const hasFatigueSignal = Boolean((readiness && (readiness.fatigueHigh || readiness.recentRpe === 'HARD')) || (views && views.TrendCohort && views.TrendCohort.length >= 3));
+      const fallbackTarget = (!explicitTarget && hasFatigueSignal)
+        ? composition.slice().filter(x => x.count > 1).sort((a, b) => {
+          const order = { pull: 5, dip: 4, burpee: 4, push: 3, squat: 2, abs: 1 };
+          return (order[b.exerciseId] || 2) - (order[a.exerciseId] || 2) || b.count - a.count;
+        })[0] || null
+        : null;
+      const targetItem = explicitTarget || fallbackTarget;
+      if (targetItem && targetItem.count > 1) {
+        candidates.push({ candidateType: 'COUNT', targetSlot: targetItem.slotId, delta: -1, magnitude: 1, evidenceClass: 'PRIMARY', goalAlignment, structuralFit: 'NEUTRAL', exposureFit: 'NEUTRAL', reason: `reduce:${targetItem.exerciseId}` });
+      }
+      if (targetItem) {
+        const curVariantId = targetItem.variantId || (input.exerciseMatrix && input.exerciseMatrix.baseDefaults && input.exerciseMatrix.baseDefaults[targetItem.exerciseId]) || null;
+        const v = matrixVariant(input.exerciseMatrix, curVariantId);
+        const curDiff = Number(v && v.difficulty || 0);
+        const neighbors = arr(v && (v.regressionNeighbors || v.neighbors)).map(id => matrixVariant(input.exerciseMatrix, id)).filter(Boolean);
+        const easier = neighbors
+          .filter(x => Number(x.difficulty || 0) < curDiff && x.coachEligibility !== false && !explicitExcluded(input, { exerciseId: targetItem.exerciseId, variantId: x.id }) && !restrictionBlocks(input, { exerciseId: targetItem.exerciseId, variantId: x.id }) && equipmentAllows(input.exerciseMatrix, [{ exerciseId: targetItem.exerciseId, variantId: x.id }], activeEquipment(input)))
+          .sort((a, b) => Number(b.difficulty || 0) - Number(a.difficulty || 0) || String(a.id).localeCompare(String(b.id)))[0];
+        if (easier) {
+          candidates.push({ candidateType: 'VARIANT', targetSlot: targetItem.slotId, fromVariantId: curVariantId, toVariantId: easier.id, delta: 0, magnitude: 1, evidenceClass: 'PRIMARY', goalAlignment, structuralFit: 'NEUTRAL', exposureFit: 'NEUTRAL', reason: `regress_variant:${targetItem.exerciseId}` });
+        }
       }
       // A currently invalid exercise can be repaired without inventing physiology: first try a valid adjacent/nearby variant.
       if (input.currentWorkout && input.currentWorkout.invalid) {
@@ -1276,9 +1387,6 @@
             .sort((a, b) => Math.abs(Number(a.difficulty || 0) - Number(currentVariant && currentVariant.difficulty || 0)) - Math.abs(Number(b.difficulty || 0) - Number(currentVariant && currentVariant.difficulty || 0)) || String(a.id).localeCompare(String(b.id)));
           if (alternatives[0]) candidates.push({ candidateType: 'VARIANT', targetSlot: item.slotId, fromVariantId: item.variantId, toVariantId: alternatives[0].id, delta: 0, magnitude: 1, evidenceClass: 'PRIMARY', goalAlignment, structuralFit: 'SATISFIES_REQUIREMENT', exposureFit: 'NEUTRAL', requiresProgressionGate: false, reason: `equipment_recovery:${item.exerciseId}` });
         });
-      }
-      if (negative.length && input.currentWorkout && input.currentWorkout.composition.length === 3) {
-        // No unsupported inference: reduction is not generated without an explicit limiting slot.
       }
     } else if (objective === 'CORRECT_STRUCTURAL_BALANCE') {
       const requiredCount = Number(input.programContext && input.programContext.requiredExerciseCount || 0);
@@ -1585,11 +1693,11 @@
       c.resultingComposition = h.composition || baseSpec.composition;
       return h.valid && c.objectiveSufficient;
     });
-    eligible.sort((a, b) => compareCandidates(a, b, objective, goal, views, readinessContext));
+    eligible.sort((a, b) => compareCandidates(a, b, objective, goal, views, readinessContext, baseSpec));
 
     if (eligible.length) {
       const candidate = eligible[0];
-      const spec = makeSpec(i, candidate, 'ADAPT', 'STANDARD', 'VALID', objective, views, goal, confidenceProfile, readinessContext, performanceState, { explanation: { what: `${candidate.candidateType} adaptation.`, why: 'Выбран минимальный валидный candidate, удовлетворяющий текущему decision objective.', basedOn: `Objective=${objective}; candidate=${candidate.candidateType}; trendDays=${strictDays(views.TrendCohort)}`, limitations: readinessContext.externalCaution ? 'Внешний контекст добавлен как caution и не использован как workload rule.' : '' } });
+      const spec = makeSpec(i, candidate, 'ADAPT', 'STANDARD', 'VALID', objective, views, goal, confidenceProfile, readinessContext, performanceState, { explanation: { what: `${candidate.candidateType} adaptation.`, why: objective === 'REDUCE_LOCAL_STRESS' ? 'Зафиксировано снижение темпа или высокая нагрузка, поэтому тренер бережно снижает локальный стресс.' : 'Выбран сбалансированный минимальный шаг с учётом пропорций и готовности.', basedOn: `Objective=${objective}; candidate=${candidate.candidateType}; trendDays=${strictDays(views.TrendCohort)}`, limitations: readinessContext.externalCaution ? 'Внешний контекст добавлен как caution и не использован как workload rule.' : '' } });
       return finalize(i, spec, views, performanceState, readinessContext, confidenceProfile, goal, 'VALID');
     }
 
@@ -1598,8 +1706,8 @@
       return finalize(i, control, views, performanceState, readinessContext, confidenceProfile, goal, 'VALID');
     }
 
-    // Smart Biomechanical Rotation: when progression is not triggered, rotate grips/stances/angles
-    const rotationCandidate = !currentInvalid && !i.interventionWindow
+    // Smart Biomechanical Rotation: only when not fatigued or declining
+    const rotationCandidate = !currentInvalid && !i.interventionWindow && objective !== 'REDUCE_LOCAL_STRESS' && !readinessContext.fatigueHigh
       ? smartBiomechanicalRotationCandidate(i, views, performanceState, readinessContext, goal)
       : null;
     if (rotationCandidate) {

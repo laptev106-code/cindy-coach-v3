@@ -3,16 +3,16 @@
   "baseRelease": "CINDY_V30_FINAL_DECOMPOSED_20260928",
   "specVersion": "3.0.0",
   "preservedCoreHash": "731cd20834b4a94bc14491daaea37858df04975216d3431bb99ea4457c941201",
-  "currentIntegrationHash": "d711626314df2f3cda9a6806b642cfa7379de065d90210a500396fcc105e8155",
-  "coachApplicationServiceHash": "db08b38721e516b85cf102ee14c2e991f6a7f8e045da620df3899e959a47137e",
+  "currentIntegrationHash": "e99478e8aa6e94d9521e7e66edddfddcfe8bb36104de4f35ed0ac96bf1124a22",
+  "coachApplicationServiceHash": "80759da09aacb1165f2611c1f1c58bcb870ba27316b945acc1cf204fc0f637ae",
   "programPackHash": "d593de01ff0c7b1a47cc2a558d3f166b28887ccc36b1bf3cd68b7842779ff29c",
   "programServiceHash": "71338d971e0896e33bbf84005bacca6ea84a7bc24cf2c58ff7a8ff2e4f0abaa9",
   "programMetaRepositoryHash": "00d932b4f0231dbb00a134d320eba77733c17d9ed581b34b9c9630691f68ea6b",
   "bootstrapHash": "a6dfd9378a99650bb28c250c1c3d357b2ee1e0024ea31cce6d205a68bbf5a42a",
-  "indexHash": "7f439eae0125ce3796e3f101767f21a1883996326f8b9c91bf3643f199f7d0d1",
-  "manifestHash": "e2a750fe55ca8735e1aa12510e87571652a17c46adf1938a33ef56194cf95e15",
-  "serviceWorkerHash": "23603ad0d4765253f7ed02e1980a8fbd3f7244e199f5bdeac07ff6dc8727b8cb",
-  "releaseManifestHash": "8e4ce5f3fdccfdb106530a295385ae126945284339b5219baf6a1cfbc8e2506c",
+  "indexHash": "0ea74989855c4be2d2bdf3f140510e93f1674b48edb3b19603f7364b2ba4d25b",
+  "manifestHash": "5201e466d29e6aaaaea99d8820266ea111849cb35a4e94d5dfe194fa9d7b9be7",
+  "serviceWorkerHash": "154f9c97b9e892ff6e6d841fa11bb7865a3ec9b77e0509090bbcb45f418e2b46",
+  "releaseManifestHash": "8c2cc35f5de2a47a5c980f9e34d48a5c16b54a9ae148b7a82e9f24831a01ea60",
   "stage7Changes": [
     "removed dead legacyAdaptiveCoachStage2 code and unused legacy adaptive helpers",
     "extracted ProgramService as the owner of program day advancement",
@@ -55,8 +55,8 @@
   ],
   "stage7Tests": {
     "hardening": "12/12 scenario PASS",
-    "masterRegression": "PENDING (26 gates)",
-    "v3Acceptance": "PENDING — run the 102-case normative acceptance corpus on this exact candidate.",
+    "masterRegression": "PASS (26/26)",
+    "v3Acceptance": "PASS (102/102); pinned core fixtureCorpusVersion remains v3.0.0-100.",
     "integrationE2E": "PASS",
     "programRotation": "PASS",
     "stage1To6": "PASS",
@@ -69,8 +69,8 @@
     "coachColdStart": "PASS — fixed 5/10/20-minute time-only test, measured lap timing, qualifying evidence, adaptive exercise-variant E2E",
     "programDefinition": "PASS — 4 canonical days, exact duration/round targets/compositions, returns to Day 1 after Day 4",
     "postTestStarterLifecycle": "PASS — completed test immediately exits test-pending state and produces first ADAPT recommendation",
-    "paceGuidanceCoachFreeze": "PENDING",
-    "directDeriveBaselineValidity": "PENDING"
+    "paceGuidanceCoachFreeze": "PASS — true/false Coach prepareForStart→commitStart freeze and persisted reload; manual path unchanged.",
+    "directDeriveBaselineValidity": "PASS — OFF→same-ID invalid baseline import→ON; direct derive is first, invalid BASELINE row is excluded before core, stale ID/authority cleared."
   },
   "newModules": [
     "src/application/program/program_service_v3.js",
@@ -96,8 +96,8 @@
     "The final source ZIP remains PENDING until --zip-status PASS is generated after the member-by-member comparison."
   ],
   "coachStateRepositoryHash": "bc973a392873b5a5360f4c1748da1c99fb36f2b41d63f57f0f9d9db96cd9ab2d",
-  "currentCoreHash": "54aab8fedc7722c65b6e3680a71c7e770acfb5ba4d24d1e1548732c8052c0957",
-  "coachCoreHash": "54aab8fedc7722c65b6e3680a71c7e770acfb5ba4d24d1e1548732c8052c0957",
+  "currentCoreHash": "82c2e32a44635d16285634724a6fe9977b188af1720143ecd36f46d97496ddb1",
+  "coachCoreHash": "82c2e32a44635d16285634724a6fe9977b188af1720143ecd36f46d97496ddb1",
   "coachCoreChange": {
     "reason": "Added a bounded first post-test personalization branch and preserved deterministic V3 decision architecture.",
     "previousHash": "731cd20834b4a94bc14491daaea37858df04975216d3431bb99ea4457c941201",
@@ -105,14 +105,14 @@
     "no_new_storage_or_browser_dependency": true
   },
   "masterRegressionGates": 26,
-  "historyProvenanceHash": "eaabd3e29b42d778b21ea828e4a7707a996a88849cd21fa6057631c06af4966d",
-  "releaseArtifactSetHash": "9e3a92ba683787c3bc6d08376519f98a8ef75baa8671e16f6c653fc8c5bf7448",
-  "releaseBuildHash": "a7f02ab75007f9259911c72d8ef6a21e63598eb1e70155ebfde1c582172db2a9",
-  "releaseSourceHash": "a6606009a9be40c323d9e06b99bf359bca2905da574917faa7ec39e16ab37ae1",
+  "historyProvenanceHash": "f8685d80d460225fd01b193e159fa8b8305c166c23555608020359c7ff2d2271",
+  "releaseArtifactSetHash": "4490d6f753a93ee62617101bca30e961fc9c6f66318c2373f5de46ae93fc7952",
+  "releaseBuildHash": "208d2eeecc083c8b6159e54ec0bf05c921767e77b89d3d1d71440edd65356a1f",
+  "releaseSourceHash": "a22946bb5b8b06b841ddce0eccec9203f00683be0e22af3ae30496c59facbc96",
   "currentCandidateVerification": {
-    "masterRegression": "PENDING (26 gates)",
-    "v3Acceptance": "PENDING — run the 102-case normative acceptance corpus on this exact candidate.",
-    "releaseIntegrity": "PENDING",
+    "masterRegression": "PASS (26/26)",
+    "v3Acceptance": "PASS (102/102); pinned core fixtureCorpusVersion remains v3.0.0-100.",
+    "releaseIntegrity": "PASS — deterministic generator/test verifies exact artifact hashes and both normalized manifest self-hashes.",
     "realBrowser": "PASS — author-run Chromium normal UI/runtime test for P0 TIME baseline with a disposable candidate-local profile; independent QA and WebView/Android/iOS NOT_VERIFIED.",
     "zipExtraction": "PENDING — final ZIP member-by-member comparison remains."
   },
@@ -131,6 +131,6 @@
     "Public derive/start revalidate canonical baseline records; invalid same-ID BASELINE History is excluded before CoachCore and stale authority/ID are cleared.",
     "P0 TIME baseline runtime normalization preserves normative target=0 through fresh sessions, active-session recovery and History records; the ordinary timer finish reconciles exact provenance without relaxing fidelity."
   ],
-  "v3AcceptanceStatus": "PENDING — run the 102-case normative acceptance corpus on this exact candidate.",
+  "v3AcceptanceStatus": "PASS (102/102); pinned core fixtureCorpusVersion remains v3.0.0-100.",
   "v3AcceptanceFixtureCount": 102
 }
