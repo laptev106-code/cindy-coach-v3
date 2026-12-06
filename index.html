@@ -5183,31 +5183,29 @@ body{font-size:16px}
     display: contents !important;
   }
 
-  #profileSettingsDetails > section {
-    display: grid !important;
-    grid-template-rows: 1fr !important;
+  html body #profileSettingsDetails > section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
     opacity: 1 !important;
-    transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
-  #profileSettingsDetails > section.hidden {
-    display: grid !important;
-    grid-template-rows: 0fr !important;
+  html body #profileSettingsDetails > section.hidden {
+    display: none !important;
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
-    transition: grid-template-rows 0.28s cubic-bezier(0.2, 0, 0, 1), opacity 0.18s ease, visibility 0.28s !important;
   }
-  #profileSettingsDetails > section.is-closing {
-    display: grid !important;
-    grid-template-rows: 0fr !important;
+  html body #profileSettingsDetails > section.is-closing {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
     opacity: 0 !important;
     pointer-events: none !important;
-    transition: grid-template-rows 0.28s cubic-bezier(0.2, 0, 0, 1), opacity 0.18s ease !important;
+    transition: opacity 0.16s ease !important;
   }
-  #profileSettingsDetails > section > * {
+  html body #profileSettingsDetails > section > * {
     min-height: 0 !important;
-    overflow: hidden !important;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -7210,37 +7208,61 @@ body{font-size:16px}
     font-weight: 700 !important;
     white-space: nowrap !important;
   }
+  html body #workout .workout-workarea #practiceCard.practice-card,
+  html body[data-color-theme] #workout .workout-workarea #practiceCard.practice-card {
+    min-height: 0 !important;
+    padding-bottom: 22px !important;
+  }
   html body[data-color-theme] #workout .workout-workarea .practice-card .pace-wrap,
   html body:not([data-color-theme]) #workout .workout-workarea .practice-card .pace-wrap,
-  html body.dark[data-color-theme] #workout .workout-workarea .practice-card .pace-wrap {
-    border-radius: 16px !important;
-    padding: 11px 14px 12px !important;
+  html body.dark[data-color-theme] #workout .workout-workarea .practice-card .pace-wrap,
+  html body[data-color-theme="glass"] #practiceCard .pace-wrap {
+    border-radius: 0 !important;
+    padding: 2px 0 0 !important;
     margin-top: 14px !important;
-    overflow: hidden !important;
-    background: rgba(255, 255, 255, 0.055) !important;
-    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    overflow: visible !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
     box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  html body #workout .workout-workarea .practice-card .pace-label {
+    color: rgba(255, 247, 239, 0.90) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.055em !important;
+    margin: 0 0 8px !important;
+  }
+  html body #workout .workout-workarea .practice-card .pace-label span:last-child {
+    color: rgba(255, 247, 239, 0.72) !important;
   }
 
-  /* --- 6. FLOATING FROSTED CAPSULE TAB BAR (RAISED + REAL MATTE GLASS + CONCAVE ACTIVE POCKET) --- */
+  /* --- 6. FLOATING FROSTED CAPSULE TAB BAR (CRISP CONTRAST + FLUSH WIDTH + CLEAN EDGE SCRIM) --- */
   html body .shell {
-    padding-bottom: calc(102px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom)) !important;
   }
   html body .nav,
   html body[data-color-theme] .nav,
   html body.dark[data-color-theme] .nav {
     position: fixed !important;
     z-index: 25 !important;
-    left: max(16px, env(safe-area-inset-left)) !important;
-    right: max(16px, env(safe-area-inset-right)) !important;
-    bottom: max(20px, calc(env(safe-area-inset-bottom) + 14px)) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
     width: auto !important;
     max-width: none !important;
     display: flex !important;
     justify-content: center !important;
-    padding: 0 !important;
+    padding: 14px max(18px, env(safe-area-inset-right)) max(12px, calc(env(safe-area-inset-bottom) + 8px)) max(18px, env(safe-area-inset-left)) !important;
     margin: 0 !important;
-    background: transparent !important;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--paper) 94%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 74%, transparent) 58%,
+      transparent 100%
+    ) !important;
     border: none !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
@@ -7255,30 +7277,30 @@ body{font-size:16px}
     isolation: isolate !important;
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-    width: calc(100% - 16px) !important; max-width: 400px !important; margin: 0 auto !important;
+    align-items: center !important;
+    width: min(100%, 584px) !important;
+    max-width: 584px !important;
     min-height: 0 !important;
     height: auto !important;
     gap: 4px !important;
-    padding: 4px !important;
-    margin: 0 !important;
-    border-radius: 30px !important;
+    padding: 5px !important;
+    margin: 0 auto !important;
+    border-radius: 26px !important;
     touch-action: none !important;
     user-select: none !important;
     -webkit-user-select: none !important;
     background: linear-gradient(
-      165deg,
-      color-mix(in srgb, #ffffff 54%, transparent) 0%,
-      color-mix(in srgb, var(--panel) 42%, transparent) 100%
+      180deg,
+      color-mix(in srgb, #ffffff 88%, var(--panel) 12%) 0%,
+      color-mix(in srgb, var(--panel) 84%, var(--paper) 16%) 100%
     ) !important;
-    backdrop-filter: blur(10px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border: 1px solid color-mix(in srgb, var(--line) 85%, rgba(255, 255, 255, 0.9)) !important;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.88),
-      inset 0 -1.5px 3px rgba(10, 20, 48, 0.08),
-      0 12px 28px rgba(10, 20, 48, 0.16),
-      0 3px 8px rgba(10, 20, 48, 0.07) !important;
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 10px 26px rgba(10, 20, 48, 0.14),
+      0 2px 6px rgba(10, 20, 48, 0.06) !important;
     pointer-events: auto !important;
   }
   html body .nav .nav-inner::before,
@@ -7289,33 +7311,32 @@ body{font-size:16px}
   html body.dark .nav .nav-inner,
   html body.dark[data-color-theme] .nav .nav-inner {
     background: linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--panel) 40%, rgba(28, 38, 56, 0.42)) 0%,
-      rgba(8, 14, 24, 0.46) 100%
+      180deg,
+      color-mix(in srgb, var(--panel) 88%, rgba(28, 38, 56, 0.85)) 0%,
+      color-mix(in srgb, var(--paper) 90%, rgba(10, 14, 24, 0.92)) 100%
     ) !important;
-    backdrop-filter: blur(10px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    backdrop-filter: blur(18px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 -1px 2px rgba(0, 0, 0, 0.35),
-      0 16px 36px rgba(0, 0, 0, 0.52),
-      0 4px 10px rgba(0, 0, 0, 0.30) !important;
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 14px 32px rgba(0, 0, 0, 0.50),
+      0 4px 10px rgba(0, 0, 0, 0.28) !important;
   }
-  /* Sliding concave frosted pocket indicator — uniform 26px radius & soft contrast across all 24 theme states */
+  /* Sliding concave frosted pocket indicator — legible themed fill across all themes */
   html body .nav .nav-inner .nav-pill-indicator,
   html body[data-color-theme]:not(.dark) .nav .nav-inner .nav-pill-indicator,
   html body:not([data-color-theme]):not(.dark) .nav .nav-inner .nav-pill-indicator {
     position: absolute !important;
     left: 0 !important;
-    top: 4px;
+    top: 5px;
     z-index: 0 !important;
     pointer-events: none !important;
     margin: 0 !important;
     padding: 0 !important;
     box-sizing: border-box !important;
-    border-radius: 26px !important;
-    transform: translate3d(var(--nav-pill-x, 4px), 0, 0) scale(1) !important;
+    border-radius: 21px !important;
+    transform: translate3d(var(--nav-pill-x, 5px), 0, 0) scale(1) !important;
     transition:
       transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
       width 320ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -7324,45 +7345,37 @@ body{font-size:16px}
       box-shadow 200ms var(--ease-out) !important;
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--nav-active-ink) 9%, rgba(15, 23, 42, 0.045)) 0%,
-      color-mix(in srgb, var(--nav-active-ink) 7%, rgba(255, 255, 255, 0.22)) 58%,
-      color-mix(in srgb, #ffffff 56%, var(--nav-active-ink) 8%) 100%
+      color-mix(in srgb, var(--nav-active-ink, #0284c7) 15%, rgba(255, 255, 255, 0.92)) 0%,
+      color-mix(in srgb, var(--nav-active-ink, #0284c7) 10%, rgba(240, 247, 255, 0.85)) 100%
     ) !important;
-    border: 1px solid color-mix(in srgb, var(--nav-active-ink) 14%, rgba(15, 23, 42, 0.08)) !important;
-    border-top-color: color-mix(in srgb, var(--nav-active-ink) 18%, rgba(15, 23, 42, 0.12)) !important;
-    border-bottom-color: rgba(255, 255, 255, 0.78) !important;
+    border: 1px solid var(--nav-active-border, color-mix(in srgb, var(--nav-active-ink, #0284c7) 26%, transparent)) !important;
     box-shadow:
-      inset 0 1.5px 3.5px rgba(15, 23, 42, 0.10),
-      inset 0 -1px 2px rgba(255, 255, 255, 0.65),
-      0 1px 0 rgba(255, 255, 255, 0.45) !important;
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 2px 6px color-mix(in srgb, var(--nav-active-ink, #0284c7) 12%, transparent) !important;
     will-change: transform, width !important;
   }
   html body.dark[data-color-theme] .nav .nav-inner .nav-pill-indicator,
   html body.dark:not([data-color-theme]) .nav .nav-inner .nav-pill-indicator {
-    border-radius: 26px !important;
+    border-radius: 21px !important;
     background: linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.20) 0%,
-      color-mix(in srgb, var(--nav-active-ink) 10%, rgba(255, 255, 255, 0.06)) 56%,
-      color-mix(in srgb, var(--nav-active-ink) 17%, rgba(255, 255, 255, 0.12)) 100%
+      color-mix(in srgb, var(--nav-active-ink, #38bdf8) 24%, rgba(255, 255, 255, 0.12)) 0%,
+      color-mix(in srgb, var(--nav-active-ink, #38bdf8) 14%, rgba(255, 255, 255, 0.06)) 100%
     ) !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
-    border-top-color: rgba(0, 0, 0, 0.24) !important;
-    border-bottom-color: color-mix(in srgb, var(--nav-active-ink) 26%, rgba(255, 255, 255, 0.22)) !important;
+    border: 1px solid var(--nav-active-border, color-mix(in srgb, var(--nav-active-ink, #38bdf8) 32%, transparent)) !important;
     box-shadow:
-      inset 0 2px 4.5px rgba(0, 0, 0, 0.30),
-      inset 0 -1px 1.5px color-mix(in srgb, var(--nav-active-ink) 22%, rgba(255, 255, 255, 0.16)),
-      0 1px 0 rgba(255, 255, 255, 0.07) !important;
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 2px 8px rgba(0, 0, 0, 0.34) !important;
   }
   html body .nav .nav-inner .nav-pill-indicator.is-no-transition {
     transition: none !important;
   }
   html body .nav .nav-inner .nav-pill-indicator.is-pressing {
-    transform: translate3d(var(--nav-pill-x, 4px), 0, 0) scale(0.975) !important;
+    transform: translate3d(var(--nav-pill-x, 5px), 0, 0) scale(0.975) !important;
   }
   html body .nav .nav-inner .nav-pill-indicator.is-scrubbing {
     transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease !important;
-    transform: translate3d(var(--nav-pill-x, 4px), 0, 0) scale(0.985) !important;
+    transform: translate3d(var(--nav-pill-x, 5px), 0, 0) scale(0.985) !important;
   }
   html body[data-color-theme] .nav .nav-inner button,
   html body:not([data-color-theme]) .nav .nav-inner button {
@@ -7377,11 +7390,11 @@ body{font-size:16px}
     line-height: 12px !important;
     font-weight: 600 !important;
     letter-spacing: -0.015em !important;
-    min-height: 44px !important;
-    height: 44px !important;
+    min-height: 46px !important;
+    height: 46px !important;
     padding: 0 4px !important;
     margin: 0 !important;
-    border-radius: 26px !important;
+    border-radius: 21px !important;
     border: 1px solid transparent !important;
     background: transparent !important;
     background-image: none !important;
@@ -7634,12 +7647,12 @@ body{font-size:16px}
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 6px !important;
+    gap: 5px !important;
     min-width: 0 !important;
     max-width: 100% !important;
-    min-height: 58px !important;
+    min-height: 48px !important;
     height: auto !important;
-    padding: 9px 4px !important;
+    padding: 7px 4px !important;
     border-radius: 14px !important;
     font-size: 11px !important;
     font-weight: 700 !important;
@@ -7777,10 +7790,10 @@ body{font-size:16px}
     justify-content: space-between !important;
     gap: 12px !important;
     width: 100% !important;
-    min-height: 58px !important;
+    min-height: 56px !important;
     height: auto !important;
-    padding: 13px 15px !important;
-    margin-bottom: 10px !important;
+    padding: 12px 15px !important;
+    margin-bottom: 8px !important;
     border-radius: 16px !important;
     text-align: left !important;
     background: linear-gradient(
@@ -7850,23 +7863,52 @@ body{font-size:16px}
   html body.dark #profileSettingsCategories .choice[aria-expanded="true"] .settings-choice-copy small {
     color: rgba(255, 255, 255, 0.86) !important;
   }
-  html body #profileSettingsCategories .choice .settings-chevron { display: inline-block !important; font-style: normal !important; line-height: 1 !important; transform: none !important; }
-  html body.dark #profileSettingsCategories .choice .settings-chevron { display: inline-block !important; font-style: normal !important; line-height: 1 !important; transform: none !important; }
+  html body #profileSettingsCategories .choice .settings-chevron {
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 auto !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    font-size: 16px !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+    transform: none !important;
+  }
+  html body.dark #profileSettingsCategories .choice .settings-chevron {
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 auto !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    font-size: 16px !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+    transform: none !important;
+  }
   html body:not(.dark) #profileSettingsCategories .choice[aria-expanded="true"] .settings-chevron {
-    background: rgba(255, 255, 255, 0.90) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
     color: #111111 !important;
     transform: none !important;
-    padding-bottom: 8px !important;
+    padding: 0 0 5px 0 !important;
   }
   html body.dark #profileSettingsCategories .choice[aria-expanded="true"] .settings-chevron {
     background: rgba(255, 255, 255, 0.22) !important;
     color: #ffffff !important;
     transform: none !important;
-    padding-bottom: 8px !important;
+    padding: 0 0 5px 0 !important;
   }
   html body #profileSettingsDetails > section:not(.hidden) {
-    margin-top: -2px !important;
-    margin-bottom: 14px !important;
+    margin-top: 2px !important;
+    margin-bottom: 12px !important;
+  }
+  html body .segmented.three .choice {
+    min-height: 48px !important;
+    padding: 6px 6px !important;
+    line-height: 1.15 !important;
   }
 
   /* Feedback Modal Polish */
@@ -7959,6 +8001,12 @@ body{font-size:16px}
   html body .screen.active #profileSettingsCategories > .choice:nth-child(4),
   html body .screen.active #progressAnalytics > *:nth-child(4) {
     animation: cindyAppleCardStagger 220ms var(--ease-out) 105ms both;
+  }
+  html body .screen.active #profileSettingsCategories > .choice:nth-child(5) {
+    animation: cindyAppleCardStagger 220ms var(--ease-out) 125ms both;
+  }
+  html body .screen.active #profileSettingsCategories > .choice:nth-child(6) {
+    animation: cindyAppleCardStagger 220ms var(--ease-out) 145ms both;
   }
 
   @keyframes cindyAppleDetailEnter {
@@ -8308,12 +8356,12 @@ body{font-size:16px}
     border: 1px solid rgba(207, 250, 254, 0.36) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 4px 12px rgba(4, 24, 32, 0.16) !important;
   }
-  html body[data-color-theme="glass"] #practiceCard :is(.pace-wrap, .focus-context) {
-    background: rgba(255, 255, 255, 0.10) !important;
-    border: 1px solid rgba(207, 250, 254, 0.24) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
-    backdrop-filter: blur(10px) saturate(150%) !important;
-    -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
+  html body[data-color-theme="glass"] #practiceCard .pace-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 
   /* Interactive Frosted Controls & High-Contrast Selected Pills in Glass */
@@ -8421,10 +8469,10 @@ body{font-size:16px}
 
   /* Liquid Glass Floating Capsule & Modals (Glass Theme Only) */
   html body[data-color-theme="glass"] .nav .nav-inner {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.44) 0%, rgba(226, 247, 253, 0.32) 100%) !important;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(226, 247, 253, 0.72) 100%) !important;
     backdrop-filter: blur(28px) saturate(215%) !important;
     -webkit-backdrop-filter: blur(28px) saturate(215%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.84) !important;
+    border: 1px solid rgba(255, 255, 255, 0.88) !important;
     box-shadow:
       inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
       inset 0 -1px 0 rgba(14, 116, 144, 0.08),
@@ -8432,7 +8480,7 @@ body{font-size:16px}
       0 3px 8px rgba(8, 56, 72, 0.06) !important;
   }
   html body.dark[data-color-theme="glass"] .nav .nav-inner {
-    background: linear-gradient(160deg, rgba(16, 54, 68, 0.44) 0%, rgba(6, 24, 34, 0.36) 100%) !important;
+    background: linear-gradient(160deg, rgba(16, 54, 68, 0.80) 0%, rgba(6, 24, 34, 0.76) 100%) !important;
     backdrop-filter: blur(28px) saturate(200%) !important;
     -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
     border: 1px solid rgba(165, 243, 252, 0.28) !important;
@@ -8720,9 +8768,9 @@ body{font-size:16px}
     letter-spacing: 0.04em;
     line-height: 1.1;
   }
-  html body .choice.selected .lang-code {
-    color: inherit !important;
-    background: color-mix(in srgb, currentColor 20%, transparent);
+  html body .choice.selected .lang-code:not(#__none__) {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.22) !important;
   }
 
   /* Typography floor >=12px (specificity beats theme & Cockpit IDs across all screens/modals) */
@@ -8812,7 +8860,7 @@ body{font-size:16px}
   html body.dark .nav .nav-inner,
   html body[data-color-theme] .nav .nav-inner,
   html body.dark[data-color-theme] .nav .nav-inner {
-    border-radius: 28px !important;
+    border-radius: 26px !important;
   }
   html body .nav .nav-inner button,
   html body.dark .nav .nav-inner button,
@@ -8822,7 +8870,7 @@ body{font-size:16px}
   html body.dark .nav .nav-inner .nav-pill-indicator,
   html body[data-color-theme] .nav .nav-inner .nav-pill-indicator,
   html body.dark[data-color-theme] .nav .nav-inner .nav-pill-indicator {
-    border-radius: 22px !important;
+    border-radius: 21px !important;
   }
   html body .setting-card,
   html body .progress-activity-card,
@@ -10016,8 +10064,7 @@ body{font-size:16px}
         <div class="timer-block"><div class="meter" id="timer" aria-live="off">20:00</div><div class="meter-caption" id="targetText">Свободный темп на максимум кругов.</div></div>
         <div class="workout-round-status" id="workoutRoundStatus" aria-live="polite"><span>КРУГИ</span><span class="hidden" id="roundNumber">0</span><span class="hidden" id="lapDetail">5 подтягиваний · 10 отжиманий · 15 приседаний</span><small id="roundProgressGoal">В СВОЁМ ТЕМПЕ</small></div>
         <section class="totals exercise-totals" id="exerciseTotals" aria-label="Повторы в текущей тренировке"></section>
-        <div class="pace-wrap"><div class="pace-label"><span>РИТМ ТРЕНИРОВКИ</span><span id="paceCaption">СТАРТ</span></div><div class="pace-track" id="targetBar"><i id="timeProgress"></i><div class="pace-guides" id="paceGuides"></div><div class="pace-markers" id="lapMarkers"></div></div></div>
-        <div class="focus-context" id="focusContext" aria-live="polite"><div class="focus-context__copy"><span class="focus-context__eyebrow">СОСТАВ КРУГА:</span><b id="focusContextMain">Готовы к старту</b></div><small id="focusContextMeta">5 подт. · 10 отж. · 15 прис.</small></div>
+        <div class="pace-wrap"><div class="pace-label"><span id="paceLabelTitle">ТЕМП ТРЕНИРОВКИ</span><span id="paceCaption">СТАРТ</span></div><div class="pace-track" id="targetBar"><i id="timeProgress"></i><div class="pace-guides" id="paceGuides"></div><div class="pace-markers" id="lapMarkers"></div></div></div>
       </article>
       <div class="action-deck">
         <button class="control primary" id="primaryAction" type="button"><span class="primary-label">НАЧАТЬ</span><span class="primary-round-copy"><span class="primary-round-copy__title">ДОБАВИТЬ<br>КРУГ</span><small class="primary-round-copy__meta" id="primaryRoundMeta">5 подт. · 10 отж. · 15 прис.</small></span><b class="primary-round-copy__number" id="roundProgressValue">0</b></button>
@@ -10192,7 +10239,7 @@ body{font-size:16px}
     const EXERCISE_NAMES_EN=Object.freeze({pull:{name:'Pull-ups',unit:'pull-up',plural:'pull-ups',short:'pulls',compact:'pulls'},push:{name:'Push-ups',unit:'push-up',plural:'push-ups',short:'push',compact:'push'},squat:{name:'Air Squats',unit:'squat',plural:'squats',short:'squats',compact:'squats'},abs:{name:'Core',unit:'rep',plural:'reps',short:'core',compact:'core'},dip:{name:'Dips',unit:'dip',plural:'dips',short:'dips',compact:'dips'},burpee:{name:'Burpees',unit:'burpee',plural:'burpees',short:'burpees',compact:'burpees'}});
     const VARIANT_NAMES_EN=Object.freeze({pull_pronated:'Classic Pull-ups',pull_supinated:'Chin-ups (Supinated)',pull_neutral:'Neutral Grip Pull-ups',pull_narrow_pronated:'Narrow Grip Pull-ups',pull_narrow_supinated:'Narrow Chin-ups',pull_wide_pronated:'Wide Grip Pull-ups',pull_eccentric:'Negative Pull-ups',pull_assisted_band:'Band-Assisted Pull-ups',pull_row_inverted:'Inverted Rows',push_classic:'Classic Push-ups',push_narrow:'Diamond / Narrow Push-ups',push_decline:'Decline Push-ups',push_knee:'Knee Push-ups',push_incline:'Incline Push-ups',push_wall:'Wall Push-ups',push_bench_dip_bent_knee:'Bench Dips (Bent Legs)',push_bench_dip_extended_leg:'Bench Dips (Straight Legs)',push_parallel_bar_dip:'Parallel Bar Dips',squat_classic:'Air Squats',squat_pause:'Pause Squats',squat_reverse_lunge:'Reverse Lunges',squat_supported_split:'Supported Split Squats',squat_support:'Assisted Squats',abs_dead_bug:'Dead Bug',abs_controlled_curlup:'Controlled Curl-ups',abs_reverse_crunch:'Reverse Crunches',abs_hanging_knee_raise:'Hanging Knee Raises',abs_hanging_leg_raise:'Hanging Leg Raises'});
     const I18N=Object.freeze({
-      ru:{navWorkout:'Тренировка',navPrograms:'План',navProgress:'Прогресс',navProfile:'Профиль',workoutFormat:'ФОРМАТ ТРЕНИРОВКИ',timeMode:'ВРЕМЯ',roundMode:'КРУГИ',combinedMode:'ВРЕМЯ + КРУГИ',timeSetting:'ВРЕМЯ РАБОТЫ',roundSetting:'КОЛИЧЕСТВО КРУГОВ',paceGuideSetting:'РАССЧИТАТЬ РИТМ',paceGuideOnly:'только ориентир',paceGuideTitle:'Рассчитать ритм',paceGuideCopy:'Равномерный ориентир без обязательного темпа.',workoutBuilder:'НАСТРОИТЬ ТРЕНИРОВКУ',saveProWorkout:'СОХРАНИТЬ ТРЕНИРОВКУ',runProWorkout:'ОТКРЫТЬ',plansAndTemplates:'Планы и шаблоны',programsTitle:'План тренировок',programsSub:'Состав круга и персональные программы.',settingsLock:'Формат и состав тренировки зафиксированы до завершения тренировки. Это сохраняет корректность результата.',profileTitle:'Профиль',profileSub:'Ваш профиль и настройки приложения.',settingsTitle:'Настройки',catAppearanceTitle:'Внешний вид',catAppearanceSub:'Тема и цветовая палитра.',catInterfaceTitle:'Интерфейс',catInterfaceSub:'Режим интерфейса.',catSoundVoiceTitle:'Звук / Голос',catSoundVoiceSub:'Сигналы, голосовые команды и тактильная обратная связь.',catDataTitle:'Данные и синхронизация',catDataSub:'Локальный журнал и подготовка к облаку.',catHelpTitle:'Помощь',catHelpSub:'Ответы и обратная связь.',catAboutTitle:'О приложении',catAboutSub:'Версия, Privacy Policy и Terms of Use.',themeEyebrow:'ВНЕШНИЙ ВИД',themeLight:'СВЕТЛАЯ',themeDark:'ТЁМНАЯ',themeLightValue:'Светлая тема',themeDarkValue:'Тёмная тема',langEyebrow:'ЯЗЫК / LANGUAGE',langValueRu:'Русский',langValueEn:'English',expSimple:'КЛАССИКА',expPro:'ПРО',coachCardTitle:'Тренер CINDY',coachCardSub:'Тест, статус и рекомендации находятся на экране «План».',devProgressTitle:'Ваш прогресс по мере тренировок',devProgressSub:'Краткая сводка ваших занятий.',soundConfirmTitle:'Звуковое подтверждение',soundConfirmSub:'Короткий сигнал старта и круга.',cueEyebrow:'ЗВУКОВЫЕ ОТСЕЧКИ',cueSub:'по времени',cueOff:'ВЫКЛ.',cue1Min:'1 МИН',cue2Min:'2 МИН',cue5Min:'5 МИН',toneClick:'ЩЕЛЧОК',toneSoft:'МЯГКИЙ',toneDouble:'ДВОЙНОЙ',toneTone:'ТОН',voiceEyebrow:'ГОЛОСОВЫЕ КОМАНДЫ',voiceSub:'в тренировке',voiceTitle:'Команды «Круг» и «Пауза»',voiceDesc:'Во время тренировки голосовая кнопка добавляет круг или приостанавливает занятие.',voiceStatus:'ГОТОВО',hapticEyebrow:'ТАКТИЛЬНЫЕ ОТСЕЧКИ',hapticSub:'если поддерживается',hapticOff:'ВЫКЛ.',hapticLap:'КРУГ',hapticStart:'КРУГ + НАЧАЛО',hapticTime:'КРУГ + ВРЕМЯ',googleAccountLocal:'Локальный режим',googleSyncNote:'Укажите OAuth Client ID, чтобы включить синхронизацию.',connectGoogle:'ПОДКЛЮЧИТЬ GOOGLE',syncGoogleNow:'СИНХРОНИЗИРОВАТЬ СЕЙЧАС',refreshGoogle:'ОБНОВИТЬ',disconnectGoogle:'ОТКЛЮЧИТЬ',clearHistory:'СБРОСИТЬ ЖУРНАЛ ТРЕНИРОВОК',primaryStart:'НАЧАТЬ',primaryAddLap:'ДОБАВИТЬ<br>КРУГ',primaryPause:'ПАУЗА',primaryResume:'ПРОДОЛЖИТЬ',primaryVoice:'ГОЛОС',primaryStop:'ЗАВЕРШИТЬ',workoutTargetOpen:'Свободный темп на максимум кругов.',workoutPaceLabel:'РИТМ ТРЕНИРОВКИ',focusContextReady:'Готовы к старту',focusContextEyebrow:'СОСТАВ КРУГА:',idleNextWorkout:'СЛЕДУЮЩАЯ ТРЕНИРОВКА',repeatLastCard:'ПОСЛЕДНЯЯ ТРЕНИРОВКА',repeatLastButton:'ПОВТОРИТЬ',currentWorkoutHeading:'Текущая тренировка',progressTitle:'Прогресс',progressHistoryTitle:'Журнал тренировок',progressGoalTitle:'Цель',progressGoalEyebrow:'ЦЕЛЬ',progressHistorySub:'Результаты, детали кругов и история изменений.',progressGoalSub:'Личный ориентир для тренировок.'},
+      ru:{navWorkout:'Тренировка',navPrograms:'План',navProgress:'Прогресс',navProfile:'Профиль',workoutFormat:'ФОРМАТ ТРЕНИРОВКИ',timeMode:'ВРЕМЯ',roundMode:'КРУГИ',combinedMode:'ВРЕМЯ + КРУГИ',timeSetting:'ВРЕМЯ РАБОТЫ',roundSetting:'КОЛИЧЕСТВО КРУГОВ',paceGuideSetting:'РАССЧИТАТЬ РИТМ',paceGuideOnly:'только ориентир',paceGuideTitle:'Рассчитать ритм',paceGuideCopy:'Равномерный ориентир без обязательного темпа.',workoutBuilder:'НАСТРОИТЬ ТРЕНИРОВКУ',saveProWorkout:'СОХРАНИТЬ ТРЕНИРОВКУ',runProWorkout:'ОТКРЫТЬ',plansAndTemplates:'Планы и шаблоны',programsTitle:'План тренировок',programsSub:'Состав круга и персональные программы.',settingsLock:'Формат и состав тренировки зафиксированы до завершения тренировки. Это сохраняет корректность результата.',profileTitle:'Профиль',profileSub:'Ваш профиль и настройки приложения.',settingsTitle:'Настройки',catAppearanceTitle:'Внешний вид',catAppearanceSub:'Тема и цветовая палитра.',catInterfaceTitle:'Интерфейс',catInterfaceSub:'Режим интерфейса.',catSoundVoiceTitle:'Звук / Голос',catSoundVoiceSub:'Сигналы, голосовые команды и тактильная обратная связь.',catDataTitle:'Данные и синхронизация',catDataSub:'Локальный журнал и подготовка к облаку.',catHelpTitle:'Помощь',catHelpSub:'Ответы и обратная связь.',catAboutTitle:'О приложении',catAboutSub:'Версия, Privacy Policy и Terms of Use.',themeEyebrow:'ВНЕШНИЙ ВИД',themeLight:'СВЕТЛАЯ',themeDark:'ТЁМНАЯ',themeLightValue:'Светлая тема',themeDarkValue:'Тёмная тема',langEyebrow:'ЯЗЫК / LANGUAGE',langValueRu:'Русский',langValueEn:'English',expSimple:'КЛАССИКА',expPro:'ПРО',coachCardTitle:'Тренер CINDY',coachCardSub:'Тест, статус и рекомендации находятся на экране «План».',devProgressTitle:'Ваш прогресс по мере тренировок',devProgressSub:'Краткая сводка ваших занятий.',soundConfirmTitle:'Звуковое подтверждение',soundConfirmSub:'Короткий сигнал старта и круга.',cueEyebrow:'ЗВУКОВЫЕ ОТСЕЧКИ',cueSub:'по времени',cueOff:'ВЫКЛ.',cue1Min:'1 МИН',cue2Min:'2 МИН',cue5Min:'5 МИН',toneClick:'ЩЕЛЧОК',toneSoft:'МЯГКИЙ',toneDouble:'ДВОЙНОЙ',toneTone:'ТОН',voiceEyebrow:'ГОЛОСОВЫЕ КОМАНДЫ',voiceSub:'в тренировке',voiceTitle:'Команды «Круг» и «Пауза»',voiceDesc:'Во время тренировки голосовая кнопка добавляет круг или приостанавливает занятие.',voiceStatus:'ГОТОВО',hapticEyebrow:'ТАКТИЛЬНЫЕ ОТСЕЧКИ',hapticSub:'если поддерживается',hapticOff:'ВЫКЛ.',hapticLap:'КРУГ',hapticStart:'КРУГ + НАЧАЛО',hapticTime:'КРУГ + ВРЕМЯ',googleAccountLocal:'Локальный режим',googleSyncNote:'Укажите OAuth Client ID, чтобы включить синхронизацию.',connectGoogle:'ПОДКЛЮЧИТЬ GOOGLE',syncGoogleNow:'СИНХРОНИЗИРОВАТЬ СЕЙЧАС',refreshGoogle:'ОБНОВИТЬ',disconnectGoogle:'ОТКЛЮЧИТЬ',clearHistory:'СБРОСИТЬ ЖУРНАЛ ТРЕНИРОВОК',primaryStart:'НАЧАТЬ',primaryAddLap:'ДОБАВИТЬ<br>КРУГ',primaryPause:'ПАУЗА',primaryResume:'ПРОДОЛЖИТЬ',primaryVoice:'ГОЛОС',primaryStop:'ЗАВЕРШИТЬ',workoutTargetOpen:'Свободный темп на максимум кругов.',workoutPaceLabel:'ТЕМП ТРЕНИРОВКИ',focusContextReady:'Готовы к старту',focusContextEyebrow:'СОСТАВ КРУГА:',idleNextWorkout:'СЛЕДУЮЩАЯ ТРЕНИРОВКА',repeatLastCard:'ПОСЛЕДНЯЯ ТРЕНИРОВКА',repeatLastButton:'ПОВТОРИТЬ',currentWorkoutHeading:'Текущая тренировка',progressTitle:'Прогресс',progressHistoryTitle:'Журнал тренировок',progressGoalTitle:'Цель',progressGoalEyebrow:'ЦЕЛЬ',progressHistorySub:'Результаты, детали кругов и история изменений.',progressGoalSub:'Личный ориентир для тренировок.'},
       en:{navWorkout:'Workout',navPrograms:'Plan',navProgress:'Progress',navProfile:'Profile',workoutFormat:'WORKOUT FORMAT',timeMode:'TIME',roundMode:'ROUNDS',combinedMode:'TIME + ROUNDS',timeSetting:'WORK DURATION',roundSetting:'TARGET ROUNDS',paceGuideSetting:'PACING GUIDE',paceGuideOnly:'guide only',paceGuideTitle:'Pacing guide',paceGuideCopy:'Even pacing guide without mandatory cadence.',workoutBuilder:'ROUND BUILDER',saveProWorkout:'SAVE WORKOUT',runProWorkout:'OPEN',plansAndTemplates:'Plans & Templates',programsTitle:'Training Plan',programsSub:'Round structure and custom workout programs.',settingsLock:'Workout structure is locked until session finishes to ensure valid results.',profileTitle:'Profile',profileSub:'Your personal profile and app preferences.',settingsTitle:'Settings',catAppearanceTitle:'Appearance',catAppearanceSub:'Theme and color palette.',catInterfaceTitle:'Interface',catInterfaceSub:'Interface & language mode.',catSoundVoiceTitle:'Sound / Voice',catSoundVoiceSub:'Audio cues, voice controls and haptic feedback.',catDataTitle:'Data & Sync',catDataSub:'Local workout history and cloud sync.',catHelpTitle:'Help',catHelpSub:'FAQ and developer feedback.',catAboutTitle:'About',catAboutSub:'Version, Privacy Policy and Terms of Use.',themeEyebrow:'APPEARANCE',themeLight:'LIGHT',themeDark:'DARK',themeLightValue:'Light theme',themeDarkValue:'Dark theme',langEyebrow:'LANGUAGE / ЯЗЫК',langValueRu:'Russian',langValueEn:'English',expSimple:'CLASSIC',expPro:'PRO',coachCardTitle:'CINDY Coach',coachCardSub:'Test, status, and recommendations are located on the Plan screen.',devProgressTitle:'Training progress summary',devProgressSub:'Summary of your completed workouts.',soundConfirmTitle:'Sound Confirmation',soundConfirmSub:'Short start and lap completion chime.',cueEyebrow:'AUDIO INTERVALS',cueSub:'by time',cueOff:'OFF',cue1Min:'1 MIN',cue2Min:'2 MIN',cue5Min:'5 MIN',toneClick:'CLICK',toneSoft:'SOFT',toneDouble:'DOUBLE',toneTone:'TONE',voiceEyebrow:'VOICE COMMANDS',voiceSub:'during workout',voiceTitle:'Commands "Lap" and "Pause"',voiceDesc:'During a workout, the voice button adds a lap or pauses the session.',voiceStatus:'READY',hapticEyebrow:'HAPTIC FEEDBACK',hapticSub:'if supported',hapticOff:'OFF',hapticLap:'LAP',hapticStart:'LAP + START',hapticTime:'LAP + TIME',googleAccountLocal:'Local storage mode',googleSyncNote:'Specify OAuth Client ID to enable cloud sync.',connectGoogle:'CONNECT GOOGLE',syncGoogleNow:'SYNC NOW',refreshGoogle:'REFRESH',disconnectGoogle:'DISCONNECT',clearHistory:'CLEAR WORKOUT LOG',primaryStart:'START',primaryAddLap:'ADD<br>LAP',primaryPause:'PAUSE',primaryResume:'RESUME',primaryVoice:'VOICE',primaryStop:'FINISH',workoutTargetOpen:'Free pace for maximum completed rounds.',workoutPaceLabel:'WORKOUT PACING',focusContextReady:'Ready to start',focusContextEyebrow:'ROUND STRUCTURE:',idleNextWorkout:'NEXT WORKOUT',repeatLastCard:'LAST WORKOUT',repeatLastButton:'REPEAT',currentWorkoutHeading:'Current Workout',progressTitle:'Progress',progressHistoryTitle:'Workout History',progressGoalTitle:'Target Goal',progressGoalEyebrow:'TARGET GOAL',progressHistorySub:'Workout entries, lap split breakdown, and audit log.',progressGoalSub:'Personal fitness benchmark.'}
     });
     function t(key){const lang=(typeof config!=='undefined'&&config&&config.language==='en')?'en':'ru';return(I18N[lang]&&I18N[lang][key])||(I18N.ru&&I18N.ru[key])||key}
@@ -10351,7 +10398,7 @@ const colorTheme=['flux','cobalt','pulse','spidey','cyber','miami','aurora','blu
     function syncRoundCooldownUi(){const primary=$('primaryAction'),meta=$('primaryRoundMeta');if(!primary)return;const rem=roundCooldownRemainingMs(),activeCooldown=rem>0,isEn=typeof config!=='undefined'&&config&&config.language==='en';primary.classList.toggle('is-lap-cooldown',activeCooldown);if(meta){if(activeCooldown){const sec=Math.max(1,Math.ceil(rem/1000));meta.textContent=isEn?`Anti-spam · wait ${sec}s`:`Защита от спама · ${sec} с`}else{meta.textContent=compositionText(session.composition,{compact:true})}}clearTimeout(roundCooldownTimer);roundCooldownTimer=0;if(activeCooldown){const nextEdge=(rem%1000)||1000;roundCooldownTimer=window.setTimeout(()=>{syncRoundCooldownUi()},Math.min(nextEdge+20,1020))}}
     function cindyRetriggerMotion(el,className,clearList){if(!el)return;el.classList.remove(...(clearList||[className]));if(typeof el.getAnimations==='function'){try{el.getAnimations({subtree:true}).forEach(a=>a.cancel())}catch(_){}}const gen=(el.__cindyMotionGen=(el.__cindyMotionGen||0)+1);const apply=()=>{if(el.isConnected!==false&&el.__cindyMotionGen===gen)el.classList.add(className)};if(typeof requestAnimationFrame==='function')requestAnimationFrame(apply);else apply()}
     function nudgeRoundCooldown(){const primary=$('primaryAction');if(!primary)return;clearTimeout(roundNudgeTimer);cindyRetriggerMotion(primary,'is-cooldown-nudge');roundNudgeTimer=window.setTimeout(()=>{primary.classList.remove('is-cooldown-nudge');roundNudgeTimer=0},260)}
-    function renderWorkout(options={}){const running=session.status==='running',meta=sessionModeMeta(session),isRound=session.mode==='rounds',isEn=typeof config!=='undefined'&&config&&config.language==='en';document.body.classList.toggle('cindy-workout-running',running);$('practiceCard').classList.toggle('is-live',running);$('practiceCard').classList.toggle('is-paused',session.status==='paused');$('practiceCard').classList.toggle('mode-combined',session.mode==='combined');set('modeLabel',meta.label);set('timer',meta.timer);$('timer').classList.toggle('round-mode',isRound);set('targetText',meta.description);set('idlePreviewMode',meta.label);set('idlePreviewExercises',compositionText(session.composition,{compact:true}));$('idleSessionContext').classList.toggle('hidden',active());set('paceCaption',meta.caption);const pct=isRound?(session.target?Math.min(100,session.rounds/session.target*100):0):(active()?Math.min(100,elapsedSeconds()/Math.max(1,session.plannedSeconds)*100):0);$('timeProgress').style.setProperty('--pace-scale',String((pct/100).toFixed(4)));set('roundNumber',session.rounds);set('lapDetail',compositionText(session.composition,{compact:true}));renderExerciseTotals($('exerciseTotals'),session.composition,session.exerciseTotals);$('roundButton').disabled=!running;const actionDeck=$('primaryAction').parentElement,sessionActive=active(),roundGoal=hasRoundGoal(session.mode),roundProgress=roundGoal?`${roundsText(session.rounds)} ${isEn?'of':'из'} ${roundsText(session.target)}`:session.rounds?roundsText(session.rounds):(isEn?'Start':'Старт');actionDeck.classList.toggle('is-session-active',sessionActive);actionDeck.classList.toggle('is-paused',session.status==='paused');$('workoutRoundStatus').classList.toggle('is-active',sessionActive);set('roundProgressValue',session.rounds);set('roundProgressGoal',roundGoal?`${isEn?'Remaining':'Осталось'}: ${roundsText(Math.max(0,session.target-session.rounds))}`:session.rounds?`${isEn?'Completed':'Выполнено'}: ${roundProgress}`:(isEn?'Free pace':'В своём темпе'));const focusContext=$('focusContext');if(focusContext){const focusActive=session.status==='running'||session.status==='paused';focusContext.classList.toggle('is-active',focusActive);focusContext.classList.toggle('is-paused',session.status==='paused');set('focusContextMain',session.status==='paused'?`${isEn?'Paused':'Пауза'} · ${roundsText(session.rounds)} ${isEn?'completed':'выполнено'}`:session.status==='running'?`${isEn?'Round':'Круг'} ${session.rounds}`:(isEn?'Ready to start':'Готовы к старту'));set('focusContextMeta',session.status==='running'?(session.rounds===0&&session.mode==='time'?(isEn?'Tap Add Round, use voice, or enter total at end':'Кнопка, голос «Круг» или ввод итога в конце'):(session.mode==='rounds'||session.mode==='combined'?`${isEn?'Target':'Цель'}: ${roundsText(session.target)}`:(isEn?'Workout pacing':'Ритм тренировки'))):compositionText(session.composition,{compact:true}))}const primaryAction=$('primaryAction'),pauseAction=$('roundButton'),stopAction=$('stopAction');const primaryLabel=primaryAction.querySelector('.primary-label'),primaryRoundMeta=$('primaryRoundMeta');if(primaryLabel)primaryLabel.textContent=running?(isEn?'ADD ROUND':'ДОБАВИТЬ КРУГ'):session.status==='paused'?(isEn?'RESUME':'ПРОДОЛЖИТЬ'):(isEn?'START':'НАЧАТЬ');if(primaryRoundMeta)primaryRoundMeta.textContent=compositionText(session.composition,{compact:true});primaryAction.className=`control primary${running?' add-round-action':''}${session.status==='paused'?' is-paused':''}${primaryAction.classList.contains('is-physical-press')?' is-physical-press':''}${roundCooldownRemainingMs()>0?' is-lap-cooldown':''}${primaryAction.classList.contains('is-cooldown-nudge')?' is-cooldown-nudge':''}`;syncRoundCooldownUi();primaryAction.setAttribute('aria-label',running?(isEn?`Add round. ${roundProgress}`:`Добавить круг. ${roundProgress}`):session.status==='paused'?(isEn?'Resume workout':'Продолжить тренировку'):(isEn?'Start workout':'Начать тренировку'));pauseAction.textContent=isEn?'PAUSE':'ПАУЗА';pauseAction.className=`control secondary${sessionActive?'':' hidden'}${pauseAction.classList.contains('is-physical-press')?' is-physical-press':''}`;pauseAction.disabled=session.status!=='running';pauseAction.setAttribute('aria-label',isEn?'Pause workout':'Поставить тренировку на паузу');stopAction.textContent=session.status==='paused'?(isEn?'FINISH WORKOUT':'ЗАВЕРШИТЬ ТРЕНИРОВКУ'):(isEn?'FINISH':'ЗАВЕРШИТЬ');stopAction.classList.toggle('hidden',!sessionActive);renderVoiceAction();if(options.markers)renderMarkers(options.animate);if(!options.tick){renderLaps();renderRoute();renderRepeat();stage5RenderWorkoutCoach()}syncTelegramClosingConfirmation()}
+    function renderWorkout(options={}){const running=session.status==='running',meta=sessionModeMeta(session),isRound=session.mode==='rounds',isEn=typeof config!=='undefined'&&config&&config.language==='en';document.body.classList.toggle('cindy-workout-running',running);$('practiceCard').classList.toggle('is-live',running);$('practiceCard').classList.toggle('is-paused',session.status==='paused');$('practiceCard').classList.toggle('mode-combined',session.mode==='combined');set('modeLabel',meta.label);set('timer',meta.timer);$('timer').classList.toggle('round-mode',isRound);set('targetText',meta.description);set('idlePreviewMode',meta.label);set('idlePreviewExercises',compositionText(session.composition,{compact:true}));$('idleSessionContext').classList.toggle('hidden',active());set('paceCaption',meta.caption);const pct=isRound?(session.target?Math.min(100,session.rounds/session.target*100):0):(active()?Math.min(100,elapsedSeconds()/Math.max(1,session.plannedSeconds)*100):0);$('timeProgress').style.setProperty('--pace-scale',String((pct/100).toFixed(4)));set('roundNumber',session.rounds);set('lapDetail',compositionText(session.composition,{compact:true}));renderExerciseTotals($('exerciseTotals'),session.composition,session.exerciseTotals);$('roundButton').disabled=!running;const actionDeck=$('primaryAction').parentElement,sessionActive=active(),roundGoal=hasRoundGoal(session.mode),roundProgress=roundGoal?`${roundsText(session.rounds)} ${isEn?'of':'из'} ${roundsText(session.target)}`:session.rounds?roundsText(session.rounds):(isEn?'Start':'Старт');actionDeck.classList.toggle('is-session-active',sessionActive);actionDeck.classList.toggle('is-paused',session.status==='paused');$('workoutRoundStatus').classList.toggle('is-active',sessionActive);set('roundProgressValue',session.rounds);set('roundProgressGoal',roundGoal?`${isEn?'Remaining':'Осталось'}: ${roundsText(Math.max(0,session.target-session.rounds))}`:session.rounds?`${isEn?'Completed':'Выполнено'}: ${roundProgress}`:(isEn?'Free pace':'В своём темпе'));if($('paceLabelTitle'))$('paceLabelTitle').textContent=t('workoutPaceLabel');const primaryAction=$('primaryAction'),pauseAction=$('roundButton'),stopAction=$('stopAction');const primaryLabel=primaryAction.querySelector('.primary-label'),primaryRoundMeta=$('primaryRoundMeta');if(primaryLabel)primaryLabel.textContent=running?(isEn?'ADD ROUND':'ДОБАВИТЬ КРУГ'):session.status==='paused'?(isEn?'RESUME':'ПРОДОЛЖИТЬ'):(isEn?'START':'НАЧАТЬ');if(primaryRoundMeta)primaryRoundMeta.textContent=compositionText(session.composition,{compact:true});primaryAction.className=`control primary${running?' add-round-action':''}${session.status==='paused'?' is-paused':''}${primaryAction.classList.contains('is-physical-press')?' is-physical-press':''}${roundCooldownRemainingMs()>0?' is-lap-cooldown':''}${primaryAction.classList.contains('is-cooldown-nudge')?' is-cooldown-nudge':''}`;syncRoundCooldownUi();primaryAction.setAttribute('aria-label',running?(isEn?`Add round. ${roundProgress}`:`Добавить круг. ${roundProgress}`):session.status==='paused'?(isEn?'Resume workout':'Продолжить тренировку'):(isEn?'Start workout':'Начать тренировку'));pauseAction.textContent=isEn?'PAUSE':'ПАУЗА';pauseAction.className=`control secondary${sessionActive?'':' hidden'}${pauseAction.classList.contains('is-physical-press')?' is-physical-press':''}`;pauseAction.disabled=session.status!=='running';pauseAction.setAttribute('aria-label',isEn?'Pause workout':'Поставить тренировку на паузу');stopAction.textContent=session.status==='paused'?(isEn?'FINISH WORKOUT':'ЗАВЕРШИТЬ ТРЕНИРОВКУ'):(isEn?'FINISH':'ЗАВЕРШИТЬ');stopAction.classList.toggle('hidden',!sessionActive);renderVoiceAction();if(options.markers)renderMarkers(options.animate);if(!options.tick){renderLaps();renderRoute();renderRepeat();stage5RenderWorkoutCoach()}syncTelegramClosingConfirmation()}
     function renderStepper(id,text){const el=$(id);if(el)set(id,text)}
     function moveCompositionItem(fromIndex,toIndex){if(active())return false;const from=Number(fromIndex),to=Number(toIndex),next=cloneComposition(config.composition);if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=next.length||to>=next.length||from===to)return false;const[item]=next.splice(from,1);next.splice(to,0,item);config=normalizeConfig({...config,composition:next});saveConfig();selectedCompositionSlot=-1;composerDraft=null;lastReorderedExerciseId=item.id;renderAll({markers:true});window.setTimeout(()=>{lastReorderedExerciseId='';document.querySelector('.composition-row.is-reordered')?.classList.remove('is-reordered')},180);notify('Порядок упражнений обновлён.');return true}function cindyBuilderBindSingleStep(button,action){
   button.addEventListener('click',event=>{event.preventDefault();if(!button.disabled)action()});
@@ -10462,6 +10509,7 @@ function applyLanguage(){
   updateNavLabel('navProgress',isEn?'Progress':'Прогресс');
   updateNavLabel('navProfile',isEn?'Profile':'Профиль');if(typeof window.__cindySyncNavPill==='function')window.__cindySyncNavPill({immediate:true});
   if($('progressTitle'))$('progressTitle').textContent=isEn?'Progress':'Прогресс';
+  if($('paceLabelTitle'))$('paceLabelTitle').textContent=t('workoutPaceLabel');
   if($('progressGoalTitle'))$('progressGoalTitle').textContent=isEn?'Target':'Цель';
   if($('progressHistoryTitle'))$('progressHistoryTitle').textContent=isEn?'Workout Log':'Журнал тренировок';
   if($('langEyebrow'))$('langEyebrow').textContent=isEn?'LANGUAGE / ЯЗЫК':'ЯЗЫК / LANGUAGE';
@@ -10478,7 +10526,7 @@ function applyLanguage(){
   if($('refreshGoogle'))$('refreshGoogle').textContent=isEn?'REFRESH':'ОБНОВИТЬ';
   if($('disconnectGoogle'))$('disconnectGoogle').textContent=isEn?'DISCONNECT':'ОТКЛЮЧИТЬ';
   if($('repeatLast'))$('repeatLast').textContent=isEn?'REPEAT':'ПОВТОРИТЬ';
-  document.querySelectorAll('[data-stage2-category]').forEach(btn=>{
+  document.querySelectorAll('#profileSettingsCategories [data-stage2-category]').forEach(btn=>{
     const cat=btn.dataset.stage2Category,b=btn.querySelector('b'),small=btn.querySelector('small');
     if(!b||!small)return;
     if(cat==='appearance'){b.textContent=isEn?'Appearance':'Внешний вид';small.textContent=isEn?'Theme and color palette.':'Тема и цветовая палитра.'}
