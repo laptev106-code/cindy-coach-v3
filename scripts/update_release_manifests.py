@@ -29,7 +29,7 @@ RUNTIME_SOURCE_PATHS = sorted(
     for path in base.rglob("*.js")
     if path.is_file()
 )
-SHELL_PATHS = ["index.html", "manifest.webmanifest", "service-worker.js"]
+SHELL_PATHS = ["index.html", "manifest.webmanifest", "service-worker.js", "styles/base.css", "styles/theme.css"]
 
 
 def canonical(value: object) -> bytes:
@@ -98,6 +98,8 @@ def generate(regression_status: str, zip_status: str) -> None:
         "./",
         "./index.html",
         "./manifest.webmanifest",
+        "./styles/base.css",
+        "./styles/theme.css",
         "./icons/icon.svg",
         "./icons/icon-192.png",
         "./icons/icon-512.png",
@@ -198,6 +200,8 @@ self.addEventListener('fetch', (event) => {
         "shellArtifactHashes": {
             "index.html": sha_file("index.html"),
             "manifest.webmanifest": sha_file("manifest.webmanifest"),
+            "styles/base.css": sha_file("styles/base.css"),
+            "styles/theme.css": sha_file("styles/theme.css"),
         },
         "serviceWorkerTemplateHash": sha_bytes(sw_template.encode("utf-8")),
     }))

@@ -10,7 +10,7 @@ const RUNTIME_SOURCE_PATHS=['coach_core_v3','src'].flatMap(base=>{
   function walk(directory){for(const entry of fs.readdirSync(path.join(root,directory),{withFileTypes:true})){const relative=path.posix.join(directory,entry.name);if(entry.isDirectory())walk(relative);else if(entry.isFile()&&entry.name.endsWith('.js'))output.push(relative)}}
   walk(base);return output;
 }).sort();
-const SHELL_PATHS=['index.html','manifest.webmanifest','service-worker.js'];
+const SHELL_PATHS=['index.html','manifest.webmanifest','service-worker.js','styles/base.css','styles/theme.css'];
 const shaBytes=value=>crypto.createHash('sha256').update(value).digest('hex');
 const shaFile=relative=>shaBytes(fs.readFileSync(path.join(root,relative)));
 function canonical(value){
@@ -68,7 +68,7 @@ T('normative core identity remains pinned while project source/build hashes reco
   const serviceWorker=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
   const normalizedServiceWorker=serviceWorker.replace(/cindy-coach-v3-[0-9a-f]{12}-shell/,'cindy-coach-v3-<CACHE_ID>-shell');
   assert.notStrictEqual(normalizedServiceWorker,serviceWorker,'service-worker cache token normalization anchor must match');
-  const cacheIdentityHash=hashJson({integrityVersion:release.integrityVersion,runtimeSourceHash:releaseSourceHash,shellArtifactHashes:{'index.html':shell['index.html'],'manifest.webmanifest':shell['manifest.webmanifest']},serviceWorkerTemplateHash:shaBytes(normalizedServiceWorker)});
+  const cacheIdentityHash=hashJson({integrityVersion:release.integrityVersion,runtimeSourceHash:releaseSourceHash,shellArtifactHashes:{'index.html':shell['index.html'],'manifest.webmanifest':shell['manifest.webmanifest'],'styles/base.css':shell['styles/base.css'],'styles/theme.css':shell['styles/theme.css']},serviceWorkerTemplateHash:shaBytes(normalizedServiceWorker)});
   assert.strictEqual(release.cacheIdentityHash,cacheIdentityHash);
   assert.strictEqual(release.sourceHash,release.coachCoreSourceHash);
   assert.strictEqual(release.buildHash,release.coachCoreBuildHash);
