@@ -6054,15 +6054,15 @@ body{font-size:16px}
     }
   }
 
-  /* iOS UISwitch Tactile Spring */
+  /* iOS UISwitch Tactile Spring (GPU transform-only, zero width layout) */
   html body .switch .slider {
-    transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out) !important;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   html body .switch .slider::before {
-    transition: transform 220ms var(--ease-spring-switch), width 150ms var(--ease-out) !important;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   html body .switch:active .slider::before {
-    width: 24px !important;
+    transform: scaleX(1.12) !important;
   }
 
   /* Tactical Dynamic Island notification pill — palette-matched, legible, animated */
@@ -8831,4 +8831,176 @@ body{font-size:16px}
   }
   html body #profileSettingsDetail-appearance > .card:first-of-type > .setting-head > .eyebrow {
     display: none !important;
+  }
+
+  /* === CINDY V3.2 GPU-Only 60/120 FPS Snappy Motion Engine (2026-12) === */
+  :root {
+    --cindy-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+    --cindy-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* 1. Unified snappy GPU-only press & state transitions across ALL interactive elements */
+  html body[data-color-theme] #workout .workout-workarea .action-deck #primaryAction.primary,
+  html body:not([data-color-theme]) #workout .workout-workarea .action-deck #primaryAction.primary,
+  html body :is(
+    .top-icon, .control, .choice, .stepper-button, .composition-slot,
+    .composition-move, .service-row, .history-card summary, .exercise-chip,
+    .theme-palette .choice, .equipment-chip, .onboarding-preset,
+    .result-rpe__chip, #primaryAction, #roundButton, #stopAction, #voiceAction,
+    #profileSettingsCategories .choice
+  ):not(#__none__) {
+    transition-property: transform, opacity !important;
+    transition-duration: 110ms !important;
+    transition-timing-function: var(--cindy-ease-snappy) !important;
+    will-change: auto !important;
+  }
+
+  html body :is(
+    .control:not(:disabled), .choice:not(:disabled), .top-icon:not(:disabled),
+    .stepper-button:not(:disabled), .service-row:not(:disabled),
+    .equipment-chip:not(:disabled), .onboarding-preset:not(:disabled),
+    .result-rpe__chip:not(:disabled), .composition-slot:not(:disabled),
+    .history-card summary
+  ):active,
+  html body :is(.control:not(:disabled), .choice:not(:disabled), .top-icon:not(:disabled)).is-physical-press {
+    transform: translate3d(0, 1.5px, 0) scale(0.968) !important;
+    transition-duration: 85ms !important;
+  }
+
+  /* 2. High-frequency tabs: single crisp 170ms entrance, zero sluggish child stagger queue */
+  @keyframes cindySnappyScreenEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  html body .screen.active {
+    animation: cindySnappyScreenEnter 170ms var(--cindy-ease-snappy) both !important;
+    will-change: auto !important;
+  }
+  html body .screen.active > .card,
+  html body .screen.active .training-setup > *,
+  html body .screen.active #profileSettingsCategories > .choice,
+  html body .screen.active #progressAnalytics > * {
+    animation: none !important;
+  }
+
+  /* 3. Bottom nav pill indicator: crisp 200ms GPU slide */
+  html body .nav .nav-inner .nav-pill-indicator,
+  html body[data-color-theme] .nav .nav-inner .nav-pill-indicator,
+  html body.dark[data-color-theme] .nav .nav-inner .nav-pill-indicator,
+  html body:not([data-color-theme]) .nav .nav-inner .nav-pill-indicator,
+  html body.dark:not([data-color-theme]) .nav .nav-inner .nav-pill-indicator {
+    transition: transform 200ms var(--cindy-ease-snappy) !important;
+    will-change: transform !important;
+  }
+
+  /* 4. Interruptible GPU Toast (no blur filter, no keyframe reset flash) */
+  html body .toast {
+    animation: none !important;
+    filter: none !important;
+    transform: translate3d(-50%, 14px, 0) scale(0.95) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: transform 200ms var(--cindy-ease-snappy), opacity 160ms ease-out, visibility 0s linear 200ms !important;
+    will-change: auto !important;
+  }
+  html body .toast.visible {
+    animation: none !important;
+    filter: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translate3d(-50%, 0, 0) scale(1) !important;
+    transition: transform 200ms var(--cindy-ease-snappy), opacity 160ms ease-out, visibility 0s linear 0s !important;
+  }
+
+  /* 5. Settings accordion: clean 190ms translate without scaleY text distortion */
+  @keyframes cindySnappyAccordionEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  html body #profileSettingsDetails > section:not(.hidden):not(.is-closing) {
+    animation: cindySnappyAccordionEnter 190ms var(--cindy-ease-snappy) both !important;
+  }
+
+  /* 6. Modals, onboarding slides & lap counter pop (snappy, interruptible) */
+  html body .modal:not(.hidden) {
+    animation: cindyAppleBackdropIn 160ms ease-out both !important;
+  }
+  html body .modal:not(.hidden) .result-sheet,
+  html body .modal:not(.hidden) .action-sheet,
+  html body .modal:not(.hidden) .feedback-sheet {
+    animation: cindyAppleSheetGlide 240ms var(--cindy-ease-sheet) both !important;
+  }
+  @keyframes cindySlideStepIn {
+    from {
+      opacity: 0;
+      transform: translate3d(10px, 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  html body .onboarding-slide:not(.hidden) {
+    animation: cindySlideStepIn 180ms var(--cindy-ease-snappy) both !important;
+  }
+  html body #roundProgressValue.is-lap-counter-pop {
+    animation: cindyAppleRoundTick 180ms var(--cindy-ease-snappy) both !important;
+  }
+  html body #workoutRoundStatus.is-lap-counter-pop #roundProgressGoal {
+    animation: cindyAppleExerciseTick 170ms var(--cindy-ease-snappy) both !important;
+  }
+  html body #exerciseTotals .exercise-total.is-lap-counter-pop {
+    animation: cindyAppleTileNudge 170ms var(--cindy-ease-snappy) 0ms both !important;
+  }
+
+  /* 7. Pace progress bar: pure GPU scaleX without infinite background repaint */
+  html body #practiceCard .pace-track > i,
+  html body #timeProgress {
+    width: 100% !important;
+    transform-origin: left center !important;
+    transform: scaleX(var(--pace-scale, 0)) !important;
+    transition: transform 320ms var(--cindy-ease-snappy) !important;
+    animation: none !important;
+    background-size: 100% 100% !important;
+    will-change: auto !important;
+  }
+
+  /* 8. Sport mode & Reduced motion guarantees */
+  html body[data-performance-mode="sport"] :is(.modal:not(.hidden), .nav .nav-inner, .toast) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  html body[data-performance-mode="sport"] :is(.control, .choice, .top-icon, .stepper-button, .service-row) {
+    transition-duration: 85ms !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html body .screen.active,
+    html body .onboarding-slide:not(.hidden),
+    html body #profileSettingsDetails > section:not(.hidden),
+    html body .modal:not(.hidden) .result-sheet,
+    html body .modal:not(.hidden) .action-sheet,
+    html body .modal:not(.hidden) .feedback-sheet {
+      animation: cindyAppleBackdropIn 140ms ease-out both !important;
+      transform: none !important;
+    }
+    html body .toast,
+    html body .toast.visible {
+      transform: translate3d(-50%, 0, 0) !important;
+      transition: opacity 140ms ease-out !important;
+    }
+    html body :is(.control, .choice, .top-icon, .stepper-button, .service-row, .equipment-chip, .onboarding-preset):active {
+      transform: none !important;
+    }
   }
