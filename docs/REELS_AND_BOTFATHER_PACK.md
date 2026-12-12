@@ -59,3 +59,13 @@ help - Как работает тренер
 2. Добавить в `<head>` файла `index.html` перед закрывающим тегом строку:
    `<script data-goatcounter="https://cindy-coach.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
    *(CSP и мост `window.goatcounter.count` в `index.html` уже разрешены и настроены).*
+
+---
+
+## 5. Поддержка и обратная связь (Cindy Support)
+
+- **Канал поддержки:** `Cindy Support` — `https://t.me/cindy_support_v3` (`@cindy_support_v3`)
+- **Бот поддержки:** `@cindy_support_v3_bot` — `https://t.me/cindy_support_v3_bot` (добавлен администратором канала)
+- **Привязка в приложении:** модальное окно «Обратная связь» (`#feedbackModal` в `index.html`) копирует структурированный диагностический отчёт (`ИДЕЯ` / `ОШИБКА` / `ВОПРОС`, платформа, время) и открывает чат с `@cindy_support_v3_bot` (без хранения каких-либо токенов в клиентском коде).
+- **Релей в канал:** `scripts/cindy_support_bot_relay.py` (конфигурируется через `.env` по образцу `.env.example`, пересылает входящие обращения боту прямо в `@cindy_support_v3`).
+
