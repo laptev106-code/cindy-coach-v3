@@ -25,10 +25,20 @@
     }
     const haptic=(kind)=>{
       const config=typeof getConfig==='function'?getConfig():null;
-      if(!navigator.vibrate||!config?.hapticMode)return;
+      if(!config?.hapticMode)return;
       const allowed=kind==='lap'||kind==='finish'?config.hapticMode>=1:kind==='start'?config.hapticMode>=2:kind==='cue'?config.hapticMode>=3:false;
       if(!allowed)return;
-      navigator.vibrate(kind==='finish'?[28,32,40]:kind==='cue'?10:kind==='start'?14:24);
+      try{
+        const tgHaptic=typeof window!=='undefined'&&window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback;
+        if(tgHaptic){
+          if(kind==='finish'&&typeof tgHaptic.notificationOccurred==='function')tgHaptic.notificationOccurred('success');
+          else if(kind==='cue'&&typeof tgHaptic.selectionChanged==='function')tgHaptic.selectionChanged();
+          else if(typeof tgHaptic.impactOccurred==='function')tgHaptic.impactOccurred(kind==='start'?'medium':'heavy');
+        }
+      }catch(_){}
+      if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'){
+        navigator.vibrate(kind==='finish'?[28,32,40]:kind==='cue'?10:kind==='start'?14:24);
+      }
     };
     const toneSequence=(sequence)=>{
       const config=typeof getConfig==='function'?getConfig():null;

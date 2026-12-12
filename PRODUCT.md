@@ -148,3 +148,6 @@ flowchart TD
 - Прогон регрессионного контура из 26 тест-сьютов.
 - Обновление SHA-256 хешей целостности в `release_manifest.json`.
 - Генерация APK / PWA релизного пакета.
+
+### 🔹 Публичный релиз (Telegram Mini App + PWA под трафик из Reels)
+Актуальная детальная карта завершения проекта перед открытием доступа для широкой аудитории (5 автономных срезов: Telegram Hardening, CloudStorage 4 КБ чанкинг, CSP/XSS/Юридика, Open Graph/Шэринг/Оффлайн, упаковка `@cindy_coach_v3_bot`) вынесена в [docs/PUBLIC_RELEASE_ROADMAP.md](docs/PUBLIC_RELEASE_ROADMAP.md).
