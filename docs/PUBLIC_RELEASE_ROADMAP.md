@@ -43,7 +43,7 @@
 
 ## 4. Автономные срезы доработки (Execution Slices)
 
-### Срез 1 (P0): Telegram Mini App Hardening & Mobile UX
+### Срез 1 (P0): Telegram Mini App Hardening & Mobile UX — ВЫПОЛНЕНО (`20a121f`)
 **Цель:** Убрать физические и UX-ловушки на реальных iPhone и Android внутри клиента Telegram.
 - **Задачи:**
   1. **Safe Area при `requestFullscreen()` (`index.html`):** читать `tg.safeAreaInset.top` и `tg.contentSafeAreaInset.top`, пробрасывать в CSS-переменные и слушать события `safeAreaChanged` / `contentSafeAreaChanged`, чтобы нативные кнопки Telegram (`Закрыть / ⋮`) не перекрывали шапку `CINDY / COACH V3.1` и кнопки темы/настроек.
@@ -55,7 +55,7 @@
   - В Chrome с моком `Telegram.WebApp` проверяются отступы шапки, сохранение ручной светлой темы при `colorScheme='dark'`, вызовы `HapticFeedback` и `BackButton`.
   - `node tests/run_regression_tests.cjs` -> 26/26 PASS.
 
-### Срез 2 (P0): Надёжность хранилища и отказ от полуживого OAuth
+### Срез 2 (P0): Надёжность хранилища и отказ от полуживого OAuth — ВЫПОЛНЕНО (`20a121f`)
 **Цель:** Исключить потерю тренировок, тихие откаты настроек и падения от битых данных.
 - **Задачи:**
   1. **Чанкинг `Telegram.WebApp.CloudStorage` (`index.html`):** разбивать историю тренировок на чанки <= 3500 байт (`cindy_h_meta`, `cindy_h_0..N`) с удалением хвоста старых ключей при сокращении истории.
@@ -67,7 +67,7 @@
   - Импорт битого JSON не ломает текущую историю.
   - `node tests/run_regression_tests.cjs` -> 26/26 PASS.
 
-### Срез 3 (P0): Безопасность (OWASP / CSP), Юридика и Поддержка
+### Срез 3 (P0): Безопасность (OWASP / CSP), Юридика и Поддержка — ВЫПОЛНЕНО (`20a121f`)
 **Цель:** Закрыть базовые риски XSS, добавить правовую/медицинскую защиту и рабочий канал связи.
 - **Задачи:**
   1. **Content Security Policy (`index.html:<head>`):** добавить строгий `<meta http-equiv="Content-Security-Policy">` (`default-src 'self'`, разрешить `https://telegram.org`, `https://fonts.googleapis.com`, `https://fonts.gstatic.com`, запретить `unsafe-eval` и сторонние фреймы).
@@ -79,7 +79,7 @@
   - Кнопки `Privacy Policy` и `Terms of Use` открывают полноценное окно с текстом.
   - `node tests/run_regression_tests.cjs` -> 26/26 PASS.
 
-### Срез 4 (P1): Виральность под Reels, Open Graph и Offline-проверка
+### Срез 4 (P1): Виральность под Reels, Open Graph и Offline-проверка — ВЫПОЛНЕНО (`20a121f`)
 **Цель:** Подготовить приложение к пересылкам ссылок, оффлайн-работе и стабильности в реальном использовании.
 - **Задачи:**
   1. **Open Graph мета-теги (`index.html:<head>`):** добавить `og:title`, `og:description`, `og:image` (ссылка на иконку/превью), `twitter:card` для красивых карточек при пересылке URL.
@@ -91,7 +91,7 @@
   - Все 28 ассетов `APP_SHELL` возвращают 200 OK на GitHub Pages.
   - `node tests/run_regression_tests.cjs` -> 26/26 PASS.
 
-### Срез 5 (P0 — Ручной/Финальный): Упаковка бота `@cindy_coach_v3_bot` и Боевой тест на устройствах
+### Срез 5 (P0 — Ручной/Финальный): Упаковка бота `@cindy_coach_v3_bot` и Боевой тест на устройствах — ТЕКСТЫ И ДЕПЛОЙ ГОТОВЫ ([REELS_AND_BOTFATHER_PACK.md](REELS_AND_BOTFATHER_PACK.md))
 **Цель:** Безупречный первый контакт для зрителя из Instagram Reels.
 - **Задачи:**
   1. **Настройка `@BotFather`:**
