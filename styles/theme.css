@@ -66,7 +66,7 @@
     background: color-mix(in srgb, var(--panel) 92%, var(--paper)) !important;
   }
   #programs .composer-label {
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     font-weight: 850 !important;
     letter-spacing: 0.09em !important;
     margin-bottom: 6px !important;
@@ -113,7 +113,7 @@
     margin-bottom: 10px !important;
   }
   .setting-head .eyebrow {
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     font-weight: 850 !important;
     letter-spacing: 0.08em !important;
     color: var(--muted) !important;
@@ -407,7 +407,7 @@ body{font-size:16px}
   #progressAnalytics>.profile-section h2{letter-spacing:-.02em}
   #progressAnalytics>.profile-metrics{border-color:color-mix(in srgb,var(--vs-hairline) 86%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--vs-glass) 92%,transparent),color-mix(in srgb,var(--fp-surface) 72%,transparent));box-shadow:inset 0 1px 0 var(--vs-soft-light),0 10px 24px rgba(57,25,13,.07)}
   #progressAnalytics>.profile-metrics .profile-metric{transition:background-color var(--fp-motion-standard)}
-  #progressAnalytics>.profile-metrics .profile-metric:hover{background:color-mix(in srgb,var(--fp-accent-soft) 7%,transparent)}
+  @media (hover: hover) and (pointer: fine) { #progressAnalytics>.profile-metrics .profile-metric:hover{background:color-mix(in srgb,var(--fp-accent-soft) 7%,transparent)} }
   #progressAnalytics>.profile-insight{border-color:color-mix(in srgb,var(--fp-accent) 18%,var(--vs-hairline));background:linear-gradient(135deg,color-mix(in srgb,var(--fp-accent-soft) 12%,var(--vs-glass)),color-mix(in srgb,var(--fp-surface) 76%,transparent));box-shadow:inset 0 1px 0 var(--vs-soft-light),0 8px 20px rgba(57,25,13,.06)}
   #progressAnalytics>.achievements-section{border-color:color-mix(in srgb,var(--fp-accent) 14%,var(--vs-hairline));box-shadow:inset 0 1px 0 var(--vs-soft-light),0 10px 24px rgba(57,25,13,.07)}
   #progressAnalytics>.personal-records-heading{margin-top:22px}
@@ -771,7 +771,7 @@ body{font-size:16px}
 
   /* Step 1 Visual & Tactile Upgrade: Header Logo & Unified 3D Buttons */
   .wordmark {
-    font-family: "Space Grotesk", "Manrope", sans-serif !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-size: 14px !important;
     font-weight: 900 !important;
     letter-spacing: 0.16em !important;
@@ -1833,7 +1833,7 @@ body{font-size:16px}
   }
   .profile-data-cell b {
     font-size: 14.5px !important;
-    font-family: var(--font-body, "Manrope"), -apple-system, sans-serif !important;
+    font-family: var(--font-body, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-variant-numeric: tabular-nums !important;
     white-space: nowrap !important;
     overflow: hidden !important;
@@ -2120,7 +2120,7 @@ body{font-size:16px}
   .composition-count-badge {
     padding: 3px 8px !important;
     border-radius: 99px !important;
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     font-weight: 800 !important;
   }
 
@@ -2181,9 +2181,11 @@ body{font-size:16px}
     z-index: 2 !important;
     transition: opacity 0.15s ease, background 0.15s ease !important;
   }
-  #programs .composition-row .composition-move:not(:disabled):hover {
-    opacity: 0.9 !important;
-    background: var(--soft-blue) !important;
+  @media (hover: hover) and (pointer: fine) {
+    #programs .composition-row .composition-move:not(:disabled):hover {
+      opacity: 0.9 !important;
+      background: var(--soft-blue) !important;
+    }
   }
   #programs .composition-row .composition-move:disabled {
     opacity: 0.1 !important;
@@ -2527,7 +2529,7 @@ body{font-size:16px}
     padding: 3px 8px !important;
     background: var(--soft-blue) !important;
     color: var(--blue) !important;
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     font-weight: 800 !important;
     border-radius: 99px !important;
     letter-spacing: 0.04em !important;
@@ -2552,7 +2554,7 @@ body{font-size:16px}
     text-align: left !important;
   }
   .progress-stat-tile span {
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     font-weight: 800 !important;
     letter-spacing: 0.03em !important;
     color: var(--muted) !important;
@@ -2570,7 +2572,7 @@ body{font-size:16px}
     white-space: nowrap !important;
   }
   .progress-stat-tile small {
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     color: var(--muted) !important;
     line-height: 1.2 !important;
   }
@@ -2645,7 +2647,7 @@ body{font-size:16px}
     min-width: 0 !important;
   }
   .bio-metric span {
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     font-weight: 700 !important;
     letter-spacing: 0.04em !important;
     color: var(--ink-secondary) !important;
@@ -2658,7 +2660,7 @@ body{font-size:16px}
     font-variant-numeric: tabular-nums !important;
   }
   .bio-metric small {
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     color: var(--ink-secondary) !important;
     white-space: normal !important;
     line-height: 1.15 !important;
@@ -2679,7 +2681,7 @@ body{font-size:16px}
   }
   .progress-bio-formula-desc code {
     font-family: var(--font-mono, 'DM Mono', monospace) !important;
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     color: var(--ink) !important;
     background: rgba(0, 0, 0, 0.05) !important;
     padding: 1px 4px !important;
@@ -3056,11 +3058,13 @@ body{font-size:16px}
     min-height: 38px !important;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease !important;
   }
-  #programs .template-start-btn:hover,
-  #programs .template-card:hover .template-start-btn {
-    background: var(--soft-blue) !important;
-    color: var(--blue) !important;
-    border-color: var(--blue) !important;
+  @media (hover: hover) and (pointer: fine) {
+    #programs .template-start-btn:hover,
+    #programs .template-card:hover .template-start-btn {
+      background: var(--soft-blue) !important;
+      color: var(--blue) !important;
+      border-color: var(--blue) !important;
+    }
   }
   #programs .template-start-btn:active {
     transform: scale(0.96) !important;
@@ -3424,8 +3428,10 @@ body{font-size:16px}
     color: var(--blue) !important;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
   }
-  #programs .template-start-btn:hover {
-    background: color-mix(in srgb, var(--blue) 14%, transparent) !important;
+  @media (hover: hover) and (pointer: fine) {
+    #programs .template-start-btn:hover {
+      background: color-mix(in srgb, var(--blue) 14%, transparent) !important;
+    }
   }
 
   /* Bottom Navigation Tabs Harmonized */
@@ -3489,7 +3495,7 @@ body{font-size:16px}
   }
   html body .nav button {
     white-space: nowrap !important;
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     font-weight: 750 !important;
     letter-spacing: -0.01em !important;
     padding: 6px 2px 5px !important;
@@ -3689,7 +3695,7 @@ body{font-size:16px}
   html body[data-color-theme="flux"] #workout .focus-context__eyebrow,
   html body:not([data-color-theme]) #workout .focus-context__eyebrow {
     color: #38bdf8 !important;
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     font-weight: 800 !important;
     letter-spacing: 0.06em !important;
   }
@@ -6071,7 +6077,7 @@ body{font-size:16px}
     gap: 8px !important;
     min-height: 44px !important;
     padding: 11px 22px !important;
-    font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-size: 13.5px !important;
     font-weight: 750 !important;
     letter-spacing: -0.01em !important;
@@ -6615,8 +6621,8 @@ body{font-size:16px}
   }
   html body[data-color-theme="flux"]:not(.dark),
   html body:not([data-color-theme]):not(.dark) {
-    --ink-accent: #0284c7;
-    --nav-active-ink: #0284c7;
+    --ink-accent: #0369a1;
+    --nav-active-ink: #0369a1;
   }
   html body.dark[data-color-theme="flux"] {
     --ink-accent: #38bdf8;
@@ -6689,12 +6695,12 @@ body{font-size:16px}
   html body[data-color-theme="flux"]:not(.dark) .control.voice,
   html body:not([data-color-theme]):not(.dark) #voiceAction,
   html body:not([data-color-theme]):not(.dark) .control.voice {
-    border-color: #0297DE !important;
-    color: #0297DE !important;
+    border-color: #0369a1 !important;
+    color: #0369a1 !important;
   }
   html body[data-color-theme="flux"]:not(.dark) .nav .nav-inner button.active,
   html body:not([data-color-theme]):not(.dark) .nav .nav-inner button.active {
-    color: #0284c7 !important;
+    color: #0369a1 !important;
   }
 
   /* High-contrast CTA gradients for white text (>=4.5:1 even at bright gradient stop) */
@@ -7559,7 +7565,7 @@ body{font-size:16px}
     }
     html body .nav .nav-inner button {
       min-height: 48px !important;
-      font-size: 10px !important;
+      font-size: 11.5px !important;
       letter-spacing: -0.02em !important;
       padding: 3px 1px !important;
     }
@@ -7576,7 +7582,7 @@ body{font-size:16px}
       font-size: clamp(18px, 5.5vw, 22px) !important;
     }
     html body .workout-round-status small {
-      font-size: 10px !important;
+      font-size: 11.5px !important;
     }
   }
 
@@ -7922,10 +7928,11 @@ body{font-size:16px}
     background: var(--blue) !important;
   }
   .onboarding-skip {
-    min-height: 36px !important;
-    padding: 4px 10px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 8px 12px !important;
     border: 0 !important;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
     background: transparent !important;
     color: var(--muted) !important;
     font-size: 12px !important;
@@ -7962,7 +7969,7 @@ body{font-size:16px}
   }
   .onboarding-loop-item b {
     display: block !important;
-    font-family: "Space Grotesk", "Manrope", sans-serif !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-size: 22px !important;
     line-height: 1.05 !important;
     color: var(--blue) !important;
@@ -7970,10 +7977,20 @@ body{font-size:16px}
   .onboarding-loop-item span {
     display: block !important;
     margin-top: 4px !important;
-    font-size: clamp(10.5px, 2.8vw, 12px) !important;
+    font-size: clamp(11px, 2.9vw, 12.5px) !important;
     font-weight: 700 !important;
     color: var(--ink) !important;
     white-space: nowrap !important;
+  }
+  @media (max-width: 360px) {
+    .onboarding-slide { margin-top: 10px !important; }
+    .onboarding-slide h2 { font-size: 20px !important; }
+    .onboarding-lead { margin-top: 8px !important; font-size: 13px !important; line-height: 1.4 !important; }
+    .onboarding-loop { grid-template-columns: 1fr !important; gap: 6px !important; margin-top: 12px !important; }
+    .onboarding-loop-item { display: flex !important; align-items: center !important; justify-content: space-between !important; padding: 9px 14px !important; text-align: left !important; }
+    .onboarding-loop-item b { font-size: 18px !important; }
+    .onboarding-loop-item span { margin-top: 0 !important; font-size: 13px !important; }
+    .onboarding-actions { margin-top: 14px !important; }
   }
   .onboarding-list {
     display: grid !important;
@@ -8066,7 +8083,7 @@ body{font-size:16px}
   @media (max-width: 350px) {
     html body[data-color-theme] .nav .nav-inner button,
     html body:not([data-color-theme]) .nav .nav-inner button {
-      font-size: 10px !important;
+      font-size: 11.5px !important;
       letter-spacing: -0.025em !important;
     }
   }
@@ -8145,7 +8162,7 @@ body{font-size:16px}
     justify-content: flex-start !important;
     gap: 6px !important;
     scroll-snap-align: start;
-    font-size: 10px !important;
+    font-size: 11.5px !important;
     font-weight: 800 !important;
     letter-spacing: .04em !important;
     line-height: 1.15 !important;
@@ -8668,4 +8685,150 @@ body{font-size:16px}
       filter: none !important;
       transform: none !important;
     }
+  }
+
+  /* === CINDY V3.2 Mobile Product Craft Polish (2026-12) === */
+  html {
+    scroll-padding-bottom: calc(var(--nav-h, 80px) + 40px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body .screen {
+    padding-bottom: calc(var(--nav-h, 80px) + 44px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* System tabular typography & removal of phantom custom font names */
+  html body :is(.profile-head h1, .profile-section h2, .profile-summary > b, .profile-metric b, .settings-head .title, .section-title h2, .training-head h1, .program-section-head h2, .result-sheet h2, .meter, .lap-count, .onboarding-loop-item b) {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  /* Remove decorative floating 3D sphere on Workout timer card (zero clutter, zero 320px collision) */
+  html body .workout-workarea .practice-card::before,
+  html body .workout-workarea .practice-card::after,
+  html body #practiceCard.is-live::before,
+  html body #practiceCard.is-live::after,
+  html body[data-color-theme] #workout .workout-workarea #practiceCard.practice-card::before,
+  html body[data-color-theme] #workout .workout-workarea #practiceCard.practice-card::after,
+  html body:not([data-color-theme]) #workout .workout-workarea #practiceCard.practice-card::before,
+  html body:not([data-color-theme]) #workout .workout-workarea #practiceCard.practice-card::after {
+    display: none !important;
+    content: none !important;
+    animation: none !important;
+  }
+  html body .workout-workarea .practice-card .timer-block {
+    max-width: 100% !important;
+    padding-right: 0 !important;
+  }
+  html body .workout-workarea .practice-card #modeLabel {
+    color: rgba(255, 255, 255, 0.92) !important;
+  }
+
+  /* Legible >=11px labels on Workout exercise counter tiles even at 320px */
+  html body #workout .exercise-totals .exercise-total span {
+    font-size: clamp(11px, 2.85vw, 12px) !important;
+    letter-spacing: 0.015em !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+  }
+  @media (max-width: 350px) {
+    html body #workout .exercise-totals {
+      gap: 6px !important;
+    }
+    html body #workout .exercise-totals .exercise-total {
+      padding: 10px 4px !important;
+    }
+    html body #workout .exercise-totals .exercise-total span {
+      letter-spacing: -0.01em !important;
+    }
+  }
+
+  /* Tighter idle CTA without thick 3D lip + separated Pause / Stop controls during workout */
+  html body #workout .workout-workarea .action-deck:not(.is-session-active) #primaryAction.primary {
+    height: auto !important;
+    min-height: 78px !important;
+    padding: 15px 20px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 20px color-mix(in srgb, var(--primary-b, #e2481e) 26%, transparent) !important;
+  }
+  html body #resultModal .result-stats span:not(#__none__) {
+    font-size: clamp(9.5px, 2.5vw, 11px) !important;
+    letter-spacing: 0.015em !important;
+  }
+  html body #workout .workout-workarea .action-deck.is-session-active {
+    gap: 10px !important;
+    column-gap: 10px !important;
+  }
+  html body #workout .workout-workarea .action-deck.is-session-active #roundButton,
+  html body #workout .workout-workarea .action-deck.is-session-active #stopAction {
+    border-radius: 16px !important;
+    margin: 0 !important;
+    min-height: 52px !important;
+  }
+
+  /* Equal-height coach card buttons without multi-line text wrapping */
+  html body #workout .coach-card .coach-actions .control,
+  html body #workout .workout-coach-brief .control {
+    min-height: 46px !important;
+    font-size: clamp(12px, 3.2vw, 13.5px) !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    padding: 0 10px !important;
+  }
+
+  /* Clear visual weight separation on destructive confirmation modal */
+  html body #actionButtons .control.stop {
+    background: linear-gradient(145deg, #dc2626 0%, #b91c1c 100%) !important;
+    border-color: #991b1b !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 16px rgba(185, 28, 28, 0.28) !important;
+  }
+
+  /* Plan screen: deduplicate timeValue/roundValue corner echo, legible >=12px mode tabs, softer builder borders */
+  html body #programs #timeValue,
+  html body #programs #roundValue {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+  }
+  html body #programs #trainingFormatSetting .segmented.three .choice {
+    font-size: clamp(11.5px, 3vw, 12.5px) !important;
+    min-height: 44px !important;
+  }
+  html body #programs #workoutBuilder .composition-slot {
+    border-color: color-mix(in srgb, var(--line) 55%, transparent) !important;
+    background: color-mix(in srgb, var(--paper) 62%, var(--panel)) !important;
+    box-shadow: none !important;
+  }
+  html body #programs .template-start-btn {
+    min-height: 44px !important;
+  }
+
+  /* Progress screen: flatten heavy nested borders inside Activity Metrics card */
+  html body #progressAnalytics .progress-stat-tile,
+  html body #progressAnalytics .profile-metrics .profile-metric {
+    border-color: transparent !important;
+    background: color-mix(in srgb, var(--paper) 74%, var(--panel)) !important;
+    box-shadow: none !important;
+  }
+  html body #progressAnalytics .progress-stat-tile b,
+  html body #progressAnalytics .profile-metrics .profile-metric b {
+    font-size: clamp(20px, 5vw, 24px) !important;
+    font-weight: 800 !important;
+  }
+  html body #progressAnalytics .progress-stat-tile span,
+  html body #progressAnalytics .profile-metrics .profile-metric span {
+    font-size: 11px !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  /* Settings detail drawer: remove repeated category title card eyebrow */
+  html body #profileSettingsDetails > section > .settings-head {
+    display: none !important;
+  }
+  html body #profileSettingsDetail-appearance > .card:first-of-type > .setting-head > .eyebrow {
+    display: none !important;
   }

@@ -24,7 +24,7 @@
   const V3_SOURCE_HASH = '024608c9a30091d1d85105fea25dc28444f8b171fce890d313924b07f0a6f046';
   const V3_BUILD_HASH = 'ef69c3217fb2b123cfc631483f3bc331df145a7eed5e9feeb1ec3c9734c49a04';
   const V3_RELEASE_SOURCE_HASH = '0d5224ea7471f7ce477b52d2a6bfcc9769d988bd0d1dfef11a2778f4ebc45d26';
-  const V3_RELEASE_BUILD_HASH = 'ac7a7258646cc6faaab4a99f926ff658ec1c8919ba4812b8834d98c01bb2ed50';
+  const V3_RELEASE_BUILD_HASH = '89f3516834ba9353fcfe8a771955095d4ecdd586b7c4939616b5824cff5ea5ea';
 
   const clone = value => {
     if (value == null) return value;
