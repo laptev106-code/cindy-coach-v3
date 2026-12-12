@@ -2,7 +2,7 @@
   "id": "./",
   "name": "CINDY Coach V3",
   "short_name": "CINDY Coach",
-  "description": "CINDY Coach V3 — персональный адаптивный тренер по Cindy с биомеханической ротацией упражнений.",
+  "description": "CINDY Coach V3.2 — персональный адаптивный тренер по Cindy с биомеханической ротацией упражнений.",
   "lang": "ru",
   "dir": "ltr",
   "start_url": "./",

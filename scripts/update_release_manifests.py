@@ -118,8 +118,17 @@ self.addEventListener('install', (event) => {
       }
       await cache.put(req, res);
     }));
-    await self.skipWaiting();
+    const clientsList = await self.clients.matchAll({ includeUncontrolled: true });
+    if (!clientsList.length) {
+      await self.skipWaiting();
+    }
   })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {

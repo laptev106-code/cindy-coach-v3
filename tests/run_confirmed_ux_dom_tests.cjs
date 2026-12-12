@@ -82,6 +82,8 @@ function connectCdp(targetUrl){
 
     // Profile disclosure is keyboard-operable, reports its state and respects reduced motion.
     await click('#navProfile');
+    await click('button[data-stage2-category="appearance"]',{keyboard:true});
+    await waitFor(()=>evaluate(`document.querySelector('.profile-subsection[data-stage2-category="appearance"]')?.getAttribute('aria-hidden')==='false'`),{label:'Appearance disclosure open'});
     await click('#lightTheme');
     await waitFor(()=>evaluate(`!document.body.classList.contains('dark')&&document.getElementById('lightTheme')?.classList.contains('selected')`),{timeout:4000,label:'explicit light theme selected'});
     await cdp.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});

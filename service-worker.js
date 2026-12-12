@@ -1,5 +1,5 @@
-const CACHE_NAME = 'cindy-coach-v3-b0694e5fb362-shell';
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./coach_core_v3/coach_core_v3.js", "./coach_core_v3/coach_integration_v3.js", "./coach_core_v3/program_pack_v3.js", "./src/application/coach/coach_application_service_v3.js", "./src/application/program/program_service_v3.js", "./src/application/variety/variety_rotation_engine.js", "./src/application/workout/workout_history_service_v3.js", "./src/composition/bootstrap_v3.js", "./src/domain/exercises/exercise_catalog_v3.js", "./src/domain/history/history_provenance_v3.js", "./src/domain/workout/session_contract_v3.js", "./src/infrastructure/browser/feedback_v3.js", "./src/infrastructure/storage/coach_state_migration_v3.js", "./src/infrastructure/storage/coach_state_repository_v3.js", "./src/infrastructure/storage/local_storage_v3.js", "./src/infrastructure/storage/program_meta_repository_v3.js", "./src/infrastructure/storage/repositories_v3.js", "./src/presentation/components/leaf_components_v3.js", "./src/presentation/navigation/screen_presenter_v3.js", "./src/presentation/navigation/screen_router_v3.js", "./src/presentation/screens/screen_hosts_v3.js"];
+const CACHE_NAME = 'cindy-coach-v3-55009a63d7d1-shell';
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./coach_core_v3/coach_core_v3.js", "./coach_core_v3/coach_integration_v3.js", "./coach_core_v3/program_pack_v3.js", "./src/application/coach/coach_application_service_v3.js", "./src/application/program/program_service_v3.js", "./src/application/variety/variety_rotation_engine.js", "./src/application/workout/workout_history_service_v3.js", "./src/composition/bootstrap_v3.js", "./src/domain/exercises/exercise_catalog_v3.js", "./src/domain/history/history_provenance_v3.js", "./src/domain/workout/session_contract_v3.js", "./src/infrastructure/browser/feedback_v3.js", "./src/infrastructure/storage/coach_state_migration_v3.js", "./src/infrastructure/storage/coach_state_repository_v3.js", "./src/infrastructure/storage/local_storage_v3.js", "./src/infrastructure/storage/program_meta_repository_v3.js", "./src/infrastructure/storage/repositories_v3.js", "./src/presentation/components/leaf_components_v3.js", "./src/presentation/components/progress_visuals_v32.js", "./src/presentation/navigation/screen_presenter_v3.js", "./src/presentation/navigation/screen_router_v3.js", "./src/presentation/screens/screen_hosts_v3.js"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -12,8 +12,17 @@ self.addEventListener('install', (event) => {
       }
       await cache.put(req, res);
     }));
-    await self.skipWaiting();
+    const clientsList = await self.clients.matchAll({ includeUncontrolled: true });
+    if (!clientsList.length) {
+      await self.skipWaiting();
+    }
   })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
