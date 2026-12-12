@@ -1891,10 +1891,22 @@ stage5SyncVisibility=function(){stage2BaseSyncVisibility();const settings=$('pro
               document.documentElement.style.setProperty('--tg-content-safe-area-inset-top',`${topContent}px`);
             }catch(_){}
           };
-          syncSafeAreas();
+          const syncViewportAndNav=()=>{
+            syncSafeAreas();
+            window.requestAnimationFrame(()=>{
+              try{
+                const navEl=document.querySelector('.nav');
+                if(navEl){navEl.style.display='flex';navEl.style.opacity='1';navEl.style.visibility='visible'}
+                if(typeof syncNavPill==='function')syncNavPill();
+              }catch(_){}
+            });
+          };
+          syncViewportAndNav();
           if(typeof tg.onEvent==='function'){
-            tg.onEvent('safeAreaChanged',syncSafeAreas);
-            tg.onEvent('contentSafeAreaChanged',syncSafeAreas);
+            tg.onEvent('safeAreaChanged',syncViewportAndNav);
+            tg.onEvent('contentSafeAreaChanged',syncViewportAndNav);
+            tg.onEvent('viewportChanged',syncViewportAndNav);
+            tg.onEvent('fullscreenChanged',syncViewportAndNav);
           }
           if(!hasStoredCfg&&tg.colorScheme==='dark'&&config.theme!=='dark'){config.theme='dark';saveConfig()}
           if(tg.initDataUnsafe&&tg.initDataUnsafe.user){

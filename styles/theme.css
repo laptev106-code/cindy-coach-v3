@@ -7720,20 +7720,12 @@ body{font-size:16px}
     }
   }
 
-  /* Focus Mode: hide bottom nav while workout timer is actively running */
+  /* Always keep bottom nav composited and visible across Telegram WebView launches */
   html body .nav {
-    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  }
-  html body.cindy-workout-running .nav {
-    opacity: 0 !important;
-    transform: translateY(115%) !important;
-    pointer-events: none !important;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html body.cindy-workout-running .nav {
-      transform: none !important;
-      visibility: hidden !important;
-    }
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: opacity 0.22s ease !important;
   }
 
   /* Post-workout zero-lap manual tally stepper */
