@@ -141,7 +141,7 @@ assert.deepStrictEqual(plain(service.readiness()),{phase:'READY',baselineComplet
 
 const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const token of [
-  "title:'Тест для определения данных'",
+  "title:(config.language==='en'?'Baseline test':'Тест для определения данных')",
   '5, 10 или 20 минут',
   'Количество кругов, время каждого круга и изменение темпа',
   'requestBaseline(minutes)',

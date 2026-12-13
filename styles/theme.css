@@ -1254,8 +1254,10 @@ body{font-size:16px}
     background: color-mix(in srgb, var(--muted) 32%, transparent);
     border-radius: 99px;
   }
+  @media (hover: hover) and (pointer: fine) {
   ::-webkit-scrollbar-thumb:hover {
     background: color-mix(in srgb, var(--muted) 55%, transparent);
+  }
   }
 
   /* ==========================================================================
@@ -9365,3 +9367,35 @@ body{font-size:16px}
   html body[data-performance-mode="sport"][data-color-theme="glass"] #practiceCard.practice-card {
     background: linear-gradient(155deg, #103747 0%, #07202b 100%) !important;
   }
+
+/* Keep the live control row above the floating navigation on short screens. */
+@media (max-height: 640px) {
+  body #workout.active #practiceCard {
+    min-height: 0 !important;
+    height: clamp(205px, 41dvh, 246px) !important;
+    padding-block: 10px !important;
+  }
+  body #workout.active #practiceCard #exerciseTotals .exercise-total {
+    min-height: 48px !important;
+    height: 54px !important;
+    padding-block: 3px !important;
+  }
+  body #workout.active #practiceCard #exerciseTotals,
+  body #workout.active #practiceCard .pace-wrap { margin-top: 6px !important; }
+  body #workout.active #practiceCard #timer { font-size: 44px !important; }
+  body #workout.active #practiceCard + .action-deck #primaryAction.primary,
+  html body[data-color-theme] #workout.active .workout-workarea .action-deck:is(.is-session-active, :not(.is-session-active)) #primaryAction.primary:not(#__none__) {
+    min-height: 66px !important;
+    height: 66px !important;
+    max-height: 66px !important;
+    padding-block: 6px !important;
+  }
+}
+
+@media (max-height: 640px) {
+  body.cindy-workout-active #toast.toast {
+    bottom: auto !important;
+    top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+    pointer-events: none;
+  }
+}
