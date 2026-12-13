@@ -514,10 +514,19 @@
       return clone(result);
     };
 
-    const fingerprint = result => hash({
-      specId: result && result.workoutSpec && result.workoutSpec.specId,
-      contextFingerprint: result && result.workoutSpec && result.workoutSpec.contextFingerprint
-    });
+    // Compare the decision and its inputs, excluding clock-derived IDs.
+    const fingerprint = result => {
+      const spec = result && result.workoutSpec || {};
+      return hash({
+        config: configFingerprint(),
+        day: clockPort.now().slice(0,10),
+        history: historyPort.records().map(r => [r.id,r.editedAt,r.subjectiveRpe,r.limitingExerciseId]),
+        mode: spec.mode, duration: spec.plannedSeconds, target: spec.targetRounds ?? spec.target,
+        composition: spec.composition, purpose: spec.sessionPurpose,
+        decision: spec.decisionMode, action: result && result.action,
+        allowed: Boolean(result && result.application && result.application.allowed)
+      });
+    };
 
     const apply = ({ expectedFingerprint = null } = {}) => {
       if (!isEnabled()) return { ok: false, kind: 'disabled' };

@@ -1261,6 +1261,7 @@ function stage4ContextKey(){
   return JSON.stringify({mode:context.mode,minutes:context.minutes,target:context.target,composition:context.composition,pendingSource:context.pendingSource,coachExcludedVariantIds:context.coachExcludedVariantIds,active:active()});
 }
 function stage4RecommendationFingerprint(recommendation){
+  if(window.CindyCoachIntegration?.fingerprint && coachInterfaceEnabled())return window.CindyCoachIntegration.fingerprint(recommendation);
   const action=recommendation&&recommendation.action||null;
   const application=recommendation&&recommendation.application||{};
   const basis=recommendation&&recommendation.explanation&&recommendation.explanation.basedOn||{};
