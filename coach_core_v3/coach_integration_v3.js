@@ -23,8 +23,8 @@
   const V3_CORE_VERSION = CORE.CORE_VERSION;
   const V3_SOURCE_HASH = '024608c9a30091d1d85105fea25dc28444f8b171fce890d313924b07f0a6f046';
   const V3_BUILD_HASH = 'ef69c3217fb2b123cfc631483f3bc331df145a7eed5e9feeb1ec3c9734c49a04';
-  const V3_RELEASE_SOURCE_HASH = '0d5224ea7471f7ce477b52d2a6bfcc9769d988bd0d1dfef11a2778f4ebc45d26';
-  const V3_RELEASE_BUILD_HASH = '18e85cc9f42bfc519b15d8ffef17269ea974bf549b95701fb526137a20769ca1';
+  const V3_RELEASE_SOURCE_HASH = 'c0c3664dc58fbadaebba10cdd0d00944e3606e61d855d601ccd8e30b3beecfdb';
+  const V3_RELEASE_BUILD_HASH = 'b6f96491e5fcf483d8637b24d4b1911c22eab3060ace1988f1fda0d1229bb525';
 
   const clone = value => {
     if (value == null) return value;
