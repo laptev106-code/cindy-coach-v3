@@ -57,22 +57,19 @@ pass('profile settings are statically owned by Profile screen',()=>{
   }
 });
 
-pass('one global Coach switch and Classic/Pro mode live in Profile Settings',()=>{
+pass('one global Coach switch and unified Pro mode live in Profile Settings',()=>{
   const settings=index.indexOf('id="profileSettingsSection"');
   const interfaceStart=index.indexOf('id="profileSettingsDetail-interface"');
   const interfaceEnd=index.indexOf('</section>',interfaceStart);
   assert(settings>=0&&interfaceStart>settings&&interfaceEnd>interfaceStart);
-  for(const token of ['id="experienceSimple"','id="experiencePro"','id="coachPreferenceCard"','id="coachEnabledSwitch"','id="coachPreferenceStatus"','id="developmentViewCard"','id="developmentViewSwitch"']){
+  for(const token of ['id="coachPreferenceCard"','id="coachEnabledSwitch"','id="coachPreferenceStatus"']){
     const pos=index.indexOf(token,interfaceStart);assert(pos>interfaceStart&&pos<interfaceEnd,`${token} must be in Profile→Settings→Interface`);
   }
   assert.strictEqual((index.match(/id="coachEnabledSwitch"/g)||[]).length,1,'there must be one persistent Coach switch');
-  assert.strictEqual((index.match(/id="experienceSimple"/g)||[]).length,1,'there must be one persisted Classic/Pro mode selector');
-  assert.strictEqual((index.match(/id="developmentViewSwitch"/g)||[]).length,1,'Development mode must have one persistent Settings control');
-  assert(index.includes("$('experienceSimple')?.addEventListener('click',()=>stage5SetExperience('simple'))")&&index.includes("$('experiencePro')?.addEventListener('click',()=>stage5SetExperience('pro'))"),'Classic and Pro buttons must invoke the persisted mode setter');
-  assert(index.includes("simple.setAttribute('aria-pressed',String(experience==='simple'))")&&index.includes("pro.setAttribute('aria-pressed',String(experience==='pro'))"),'mode buttons must expose their active state accessibly');
+  assert(!index.includes('id="experienceSimple"')&&!index.includes('id="experiencePro"'),'Classic/Pro toggle must be retired in unified Pro mode');
+  assert(!index.includes('id="developmentViewSwitch"'),'separate mini-summary toggle must be retired');
   assert(!index.includes('function cindyCoachToggleCard()'),'superseded Profile Coach toggle factory must be removed');
-  assert(index.includes("developmentSwitch.addEventListener('change',()=>{const before=config;if(!saveProfilePatch({developmentView:developmentSwitch.checked})"),'Development mode must persist through Profile state');
-  assert(index.includes("if(config.profile&&config.profile.developmentView){const analytics=profileAnalytics()"),'enabled Development mode must retain its Profile display');
+  assert(index.includes("experienceMode:'pro'"),'unified Pro experience mode is enforced');
   assert(index.includes('id="soundEnabled"'),'other persistent sound preference remains in Profile Settings');
   assert(index.includes('stage2SetSettingsCategory(\'interface\');stage2Focus(\'profileSettingsSection\')'),'shortcut focuses the intended settings section');
   assert(index.includes("show('settings',{focusSettings:true})"),'settings shortcut routes through focused settings navigation');

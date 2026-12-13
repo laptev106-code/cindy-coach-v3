@@ -8742,7 +8742,8 @@ body{font-size:16px}
   html body:not([data-orb-enabled="off"]) #practiceCard.practice-card .practice-top {
     padding-right: 92px !important;
   }
-  html body[data-orb-enabled="off"] #cindyOrb {
+  html body[data-orb-enabled="off"] #practiceCard #cindyOrb.cindy-orb,
+  html body[data-orb-enabled="off"] #cindyOrb.cindy-orb {
     display: none !important;
   }
 
@@ -8783,7 +8784,7 @@ body{font-size:16px}
       0 12px 26px rgba(0, 0, 0, 0.38);
     transform: translate3d(0, 0, 0) scale(1);
     transition: transform 130ms var(--cindy-ease-snappy), background 320ms ease;
-    animation: cindyOrbBreathe 4.4s ease-in-out infinite alternate;
+    animation: cindyOrbBreathe 3.2s ease-in-out infinite;
   }
   html body #cindyOrb .cindy-orb-glint {
     position: absolute;
@@ -8807,26 +8808,32 @@ body{font-size:16px}
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 1.5px solid var(--wave-color, rgba(255, 255, 255, 0.42));
-    background: radial-gradient(circle, var(--wave-color-soft, rgba(255, 255, 255, 0.16)) 0%, transparent 72%);
+    border: 2px solid color-mix(in srgb, var(--wave-color, rgba(255, 255, 255, 0.72)) 78%, #ffffff 30%);
+    background: radial-gradient(
+      circle,
+      transparent 56%,
+      color-mix(in srgb, var(--wave-color-soft, rgba(255, 255, 255, 0.24)) 85%, rgba(255, 255, 255, 0.14)) 74%,
+      color-mix(in srgb, var(--wave-color, rgba(255, 255, 255, 0.68)) 80%, #ffffff 25%) 92%,
+      transparent 100%
+    );
     opacity: 0;
     pointer-events: none;
-    transform: translate3d(0, 0, 0) scale(0.9);
-    animation: cindyOrbIdleWave 4.4s cubic-bezier(0.16, 0.8, 0.24, 1) infinite;
+    transform: translate3d(0, 0, 0) scale(0.96);
+    animation: cindyOrbIdleWave 3.6s cubic-bezier(0.16, 0.8, 0.24, 1) infinite;
   }
   html body #cindyOrb .cindy-orb-wave--2 {
-    animation-delay: 2.2s !important;
+    animation-delay: 1.8s !important;
   }
 
   /* Live / Paused / Round / Tap States */
   html body #practiceCard.is-live #cindyOrb .cindy-orb-core {
-    animation: cindyOrbLiveBreathe 2.6s ease-in-out infinite alternate;
+    animation: cindyOrbLiveBreathe 1.8s ease-in-out infinite alternate;
   }
   html body #practiceCard.is-live #cindyOrb .cindy-orb-wave {
-    animation: cindyOrbLivingWave 2.8s cubic-bezier(0.16, 0.8, 0.24, 1) infinite;
+    animation: cindyOrbLivingWave 2.2s cubic-bezier(0.16, 0.8, 0.24, 1) infinite;
   }
   html body #practiceCard.is-live #cindyOrb .cindy-orb-wave--2 {
-    animation: cindyOrbLivingWave 2.8s cubic-bezier(0.16, 0.8, 0.24, 1) 1.4s infinite;
+    animation: cindyOrbLivingWave 2.2s cubic-bezier(0.16, 0.8, 0.24, 1) 1.1s infinite;
   }
   html body #practiceCard.is-paused #cindyOrb .cindy-orb-core {
     background: radial-gradient(circle at 32% 28%, #ffffff 0%, #fed7aa 24%, #f59e0b 56%, #78350f 94%);
@@ -8835,33 +8842,34 @@ body{font-size:16px}
       inset 4px 6px 10px rgba(255, 255, 255, 0.82),
       0 0 30px rgba(245, 158, 11, 0.72),
       0 10px 22px rgba(0, 0, 0, 0.36);
-    animation: cindyOrbPausedBreathe 3.2s ease-in-out infinite alternate;
+    animation: cindyOrbPausedBreathe 2.8s ease-in-out infinite alternate;
   }
   html body #practiceCard.is-paused #cindyOrb .cindy-orb-wave {
-    border-color: rgba(245, 158, 11, 0.38);
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, transparent 72%);
-    animation: cindyOrbPausedWave 3.2s ease-in-out infinite alternate;
+    border-color: rgba(245, 158, 11, 0.62);
+    background: radial-gradient(circle, transparent 56%, rgba(245, 158, 11, 0.28) 84%, transparent 100%);
+    animation: cindyOrbPausedWave 2.8s ease-in-out infinite alternate;
   }
   html body #practiceCard:is(.ball-lap, .ball-start, .ball-resume) #cindyOrb .cindy-orb-core {
     animation: cindyOrbPetBounce 440ms var(--cindy-ease-snappy) both !important;
   }
   html body #practiceCard:is(.ball-lap, .ball-start, .ball-resume) #cindyOrb .cindy-orb-wave,
   html body #cindyOrb.is-petted .cindy-orb-wave {
-    animation: cindyOrbShockwave 620ms cubic-bezier(0.18, 0.82, 0.22, 1) both !important;
+    animation: cindyOrbShockwave 680ms cubic-bezier(0.18, 0.82, 0.22, 1) both !important;
   }
 
   @keyframes cindyOrbBreathe {
     0% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(-3px, -5px, 0) scale(1.035); }
-    100% { transform: translate3d(2px, 2px, 0) scale(0.99); }
+    33% { transform: translate3d(-5px, -7px, 0) scale(1.055); }
+    66% { transform: translate3d(4px, -2px, 0) scale(0.97); }
+    100% { transform: translate3d(0, 0, 0) scale(1); }
   }
   @keyframes cindyOrbLiveBreathe {
-    0% { transform: translate3d(2px, 1px, 0) scale(0.98); }
-    100% { transform: translate3d(-4px, -6px, 0) scale(1.06); }
+    0% { transform: translate3d(3px, 2px, 0) scale(0.96); }
+    100% { transform: translate3d(-6px, -8px, 0) scale(1.08); }
   }
   @keyframes cindyOrbPausedBreathe {
-    0% { transform: translate3d(0, 0, 0) scale(0.98); opacity: 0.88; }
-    100% { transform: translate3d(0, -2px, 0) scale(1.02); opacity: 1; }
+    0% { transform: translate3d(0, 0, 0) scale(0.97); opacity: 0.88; }
+    100% { transform: translate3d(-2px, -3px, 0) scale(1.03); opacity: 1; }
   }
   @keyframes cindyOrbPetBounce {
     0% { transform: translate3d(0, 0, 0) scale(1); }
@@ -8870,22 +8878,24 @@ body{font-size:16px}
     100% { transform: translate3d(0, 0, 0) scale(1); }
   }
   @keyframes cindyOrbIdleWave {
-    0% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.44; }
-    55% { opacity: 0.14; }
-    100% { transform: translate3d(0, 0, 0) scale(6.4); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0; }
+    12% { transform: translate3d(0, 0, 0) scale(1.18); opacity: 0.82; }
+    55% { opacity: 0.42; }
+    100% { transform: translate3d(0, 0, 0) scale(6.8); opacity: 0; }
   }
   @keyframes cindyOrbLivingWave {
-    0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0.62; }
-    55% { opacity: 0.2; }
-    100% { transform: translate3d(0, 0, 0) scale(7.2); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0; }
+    10% { transform: translate3d(0, 0, 0) scale(1.22); opacity: 0.94; }
+    50% { opacity: 0.52; }
+    100% { transform: translate3d(0, 0, 0) scale(7.4); opacity: 0; }
   }
   @keyframes cindyOrbPausedWave {
-    0% { transform: translate3d(0, 0, 0) scale(1.08); opacity: 0.24; }
-    100% { transform: translate3d(0, 0, 0) scale(1.6); opacity: 0.45; }
+    0% { transform: translate3d(0, 0, 0) scale(1.08); opacity: 0.34; }
+    100% { transform: translate3d(0, 0, 0) scale(1.85); opacity: 0.65; }
   }
   @keyframes cindyOrbShockwave {
-    0% { transform: translate3d(0, 0, 0) scale(0.88); opacity: 0.78; }
-    100% { transform: translate3d(0, 0, 0) scale(7.5); opacity: 0; }
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.96; }
+    100% { transform: translate3d(0, 0, 0) scale(7.6); opacity: 0; }
   }
 
   @media (max-width: 350px) {
@@ -9285,6 +9295,42 @@ body{font-size:16px}
   html body.dark[data-glass-blur="off"][data-color-theme="glass"] :is(.card:not(.practice-card), .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .history-card, .template-card, .result-sheet, .action-sheet, .feedback-sheet, .nav .nav-inner),
   html body.dark[data-performance-mode="sport"][data-color-theme="glass"] :is(.card:not(.practice-card), .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .history-card, .template-card, .result-sheet, .action-sheet, .feedback-sheet, .nav .nav-inner) {
     background: #0b222d !important;
+  }
+  html body:not([data-glass-blur="off"]):not([data-performance-mode="sport"]) .nav {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--paper) 74%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 36%, transparent) 58%,
+      transparent 100%
+    ) !important;
+  }
+  html body:not([data-glass-blur="off"]):not([data-performance-mode="sport"]) .nav .nav-inner,
+  html body:not([data-glass-blur="off"]):not([data-performance-mode="sport"])[data-color-theme] .nav .nav-inner {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, #ffffff 62%, transparent) 0%,
+      color-mix(in srgb, var(--panel, #ffffff) 48%, transparent) 100%
+    ) !important;
+    backdrop-filter: blur(22px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  }
+  html body.dark:not([data-glass-blur="off"]):not([data-performance-mode="sport"]) .nav .nav-inner,
+  html body.dark:not([data-glass-blur="off"]):not([data-performance-mode="sport"])[data-color-theme] .nav .nav-inner {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--panel, #18181b) 56%, transparent) 0%,
+      color-mix(in srgb, #0b1018 62%, transparent) 100%
+    ) !important;
+    backdrop-filter: blur(22px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  }
+  html body:is([data-glass-blur="off"], [data-performance-mode="sport"]) .nav .nav-inner,
+  html body:is([data-glass-blur="off"], [data-performance-mode="sport"])[data-color-theme] .nav .nav-inner {
+    background: var(--panel, #ffffff) !important;
+  }
+  html body.dark:is([data-glass-blur="off"], [data-performance-mode="sport"]) .nav .nav-inner,
+  html body.dark:is([data-glass-blur="off"], [data-performance-mode="sport"])[data-color-theme] .nav .nav-inner {
+    background: var(--panel, #18181b) !important;
   }
   html body[data-glass-blur="off"][data-color-theme="glass"] #practiceCard.practice-card,
   html body[data-performance-mode="sport"][data-color-theme="glass"] #practiceCard.practice-card {

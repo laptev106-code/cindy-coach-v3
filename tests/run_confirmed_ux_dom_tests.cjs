@@ -98,25 +98,18 @@ function connectCdp(targetUrl){
     await waitFor(()=>evaluate(`document.querySelector('.profile-subsection[data-stage2-category="soundVoice"]')?.getAttribute('aria-hidden')==='false'`),{label:'Sound/Voice disclosure open'});
     assert.strictEqual(await evaluate(`window.__uxScrollCalls.at(-1)?.behavior`),'auto','reduced-motion preference disables animated disclosure scroll');
 
-    // Existing Pro and sound controls persist; date filters stay independent when progress display is off.
-    await click('button[data-stage2-category="interface"]');
-    await click('#experiencePro');
-    await waitFor(()=>evaluate(`JSON.parse(localStorage.getItem('cindyCfg')||'{}').experienceMode==='pro'&&document.getElementById('experiencePro').classList.contains('selected')&&document.getElementById('experiencePro').getAttribute('aria-pressed')==='true'`),{label:'Pro mode persisted'});
+    // Unified Pro mode and sound controls persist; date filters stay independent.
     await reload();await click('#navProfile');await click('button[data-stage2-category="interface"]');
-    assert.deepStrictEqual(await evaluate(`(()=>({mode:JSON.parse(localStorage.getItem('cindyCfg')||'{}').experienceMode,selected:document.getElementById('experiencePro').classList.contains('selected'),pressed:document.getElementById('experiencePro').getAttribute('aria-pressed'),body:document.body.dataset.experience}))()`),{mode:'pro',selected:true,pressed:'true',body:'pro'});
-    const development=await evaluate(`document.getElementById('developmentViewSwitch').checked`);
-    if(development)await click('#developmentViewSwitch');
+    assert.deepStrictEqual(await evaluate(`(()=>({mode:JSON.parse(localStorage.getItem('cindyCfg')||'{}').experienceMode,body:document.body.dataset.experience}))()`),{mode:'pro',body:'pro'});
     await click('#navProgress');
     await click('.progress-activity-periods button:nth-child(2)');
     const periodCheck=await evaluate(`(()=>({
-      off:JSON.parse(localStorage.getItem('cindyCfg')||'{}').profile.developmentView!==true,
       buttons:[...document.querySelectorAll('.progress-activity-periods button')].map(b=>({
         text:b.textContent.trim(),
         selected:b.classList.contains('selected'),
         visible:b.getBoundingClientRect().width>0
       }))
     }))()`);
-    assert(periodCheck.off,'development display is off for the independent period-filter check');
     assert.deepStrictEqual(periodCheck.buttons.map(x=>x.text),['7 ДНЕЙ','30 ДНЕЙ','ВСЯ ИСТОРИЯ']);
     assert(periodCheck.buttons.every(x=>x.visible));
     assert(periodCheck.buttons[1].selected);
