@@ -3378,7 +3378,7 @@ body{font-size:16px}
   html body:not([data-color-theme]) #practiceCard #timer {
     color: #ffffff !important;
     text-shadow: none !important;
-    filter: drop-shadow(0 2px 14px rgba(2, 151, 222, 0.38)) !important;
+    filter: none !important;
   }
   html body[data-color-theme="flux"] #practiceCard .meter-caption,
   html body:not([data-color-theme]) #practiceCard .meter-caption {
@@ -3391,7 +3391,7 @@ body{font-size:16px}
   html body[data-color-theme="flux"] #practiceCard .session-kicker i,
   html body:not([data-color-theme]) #practiceCard .session-kicker i {
     background: #0297DE !important;
-    box-shadow: 0 0 10px rgba(2, 151, 222, 0.9) !important;
+    box-shadow: 0 0 4px rgba(2, 151, 222, 0.45) !important;
   }
 
   /* 3. Exercise Cockpits (Подтягивания, Отжимания, Приседания): Deep Midnight with Electric Rim (NO orange!) */
@@ -3409,7 +3409,7 @@ body{font-size:16px}
     font-size: 24px !important;
     font-weight: 900 !important;
     font-variant-numeric: tabular-nums !important;
-    text-shadow: 0 0 10px rgba(2, 151, 222, 0.35) !important;
+    text-shadow: none !important;
   }
   html body[data-color-theme="flux"] #exerciseTotals .exercise-total span,
   html body:not([data-color-theme]) #exerciseTotals .exercise-total span {
@@ -8680,17 +8680,14 @@ body{font-size:16px}
     display: none !important;
   }
 
-  /* Layered 3D room inside #practiceCard */
+  /* Layered 3D room inside #practiceCard (restrained architectural depth) */
   html body #practiceCard.practice-card {
-    border: 2px solid rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
     box-shadow:
-      inset 0 24px 48px rgba(0, 0, 0, 0.72),
-      inset 0 -18px 36px rgba(0, 0, 0, 0.54),
-      inset 14px 0 28px rgba(0, 0, 0, 0.34),
-      inset -14px 0 28px rgba(0, 0, 0, 0.34),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-      var(--card-shadow, 0 18px 40px rgba(0, 0, 0, 0.24)) !important;
+      inset 0 14px 30px rgba(0, 0, 0, 0.48),
+      inset 0 -10px 22px rgba(0, 0, 0, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      var(--card-shadow, 0 16px 36px rgba(0, 0, 0, 0.22)) !important;
   }
   html body #practiceCard .cindy-room-vignette {
     position: absolute;
@@ -8698,13 +8695,8 @@ body{font-size:16px}
     z-index: 0;
     pointer-events: none;
     border-radius: inherit;
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      inset 0 18px 34px rgba(0, 0, 0, 0.45);
-    background:
-      radial-gradient(110% 88% at 50% 44%, transparent 38%, rgba(0, 0, 0, 0.48) 100%),
-      radial-gradient(72% 60% at 76% 24%, color-mix(in srgb, var(--hero-orb-glow, rgba(2, 151, 222, 0.34)) 36%, transparent) 0%, transparent 74%),
-      radial-gradient(90% 54% at 50% 60%, color-mix(in srgb, var(--accent, #fc734d) 14%, transparent) 0%, transparent 70%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    background: radial-gradient(112% 90% at 50% 45%, transparent 46%, rgba(0, 0, 0, 0.38) 100%);
   }
 
   /* Layer 2: Foreground UI floating above Orb & Waves */
@@ -8728,17 +8720,11 @@ body{font-size:16px}
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   }
   html body #practiceCard.practice-card .meter {
-    text-shadow:
-      0 4px 14px rgba(0, 0, 0, 0.52),
-      0 1px 0 rgba(255, 255, 255, 0.16),
-      0 0 28px color-mix(in srgb, var(--hero-orb-glow, rgba(255, 255, 255, 0.45)) 60%, transparent) !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.42) !important;
     transition: text-shadow 260ms var(--cindy-ease-snappy);
   }
   html body #practiceCard.practice-card.is-live .meter {
-    text-shadow:
-      0 4px 16px rgba(0, 0, 0, 0.56),
-      0 1px 0 rgba(255, 255, 255, 0.22),
-      0 0 38px color-mix(in srgb, var(--hero-orb-glow, rgba(255, 255, 255, 0.65)) 85%, transparent) !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.48) !important;
   }
 
   html body:not([data-orb-enabled="off"]) #practiceCard.practice-card .practice-top {
