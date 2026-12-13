@@ -251,10 +251,12 @@
         <button class="control stop hidden" id="stopAction" type="button" aria-label="Завершить тренировку">ЗАВЕРШИТЬ</button>
       </div>
       </div>
+      <div class="workout-lower-scroll" id="workoutLowerScroll">
       <aside class="idle-session-context" id="idleSessionContext" aria-label="Сводка следующей тренировки"><div><span class="eyebrow">СЛЕДУЮЩАЯ ТРЕНИРОВКА</span><b id="idlePreviewMode">20 МИНУТ</b></div><small id="idlePreviewExercises">5 подт. · 10 отж. · 15 прис.</small></aside>
-      <div class="workout-coach-host" id="workoutCoachHost"></div></div>
+      <div class="workout-coach-host" id="workoutCoachHost"></div>
       <article class="card repeat-card hidden" id="repeatCard"><div><span class="eyebrow">ПОСЛЕДНЯЯ ТРЕНИРОВКА</span><b id="repeatMeta">—</b></div><button class="control secondary" id="repeatLast" type="button">ПОВТОРИТЬ</button></article>
       <section id="lapsSection" class="hidden"><div class="section-title"><h2>Текущая тренировка</h2><span id="averageLap"></span></div><div class="lap-list" id="currentLaps"></div></section>
+      </div></div>
     </section>
 
     <section class="screen" id="programs" aria-labelledby="programsTitle"><div class="settings-head"><h1 class="title" id="programsTitle">План тренировок</h1><p>Состав круга и персональные программы.</p></div><section class="training-head" aria-labelledby="trainingSetupTitle"><h2 id="trainingSetupTitle" class="hidden">Следующая тренировка</h2></section><div class="training-setup" id="trainingSetup"><div class="lock-note hidden" id="settingsLock">Формат и состав тренировки зафиксированы до завершения тренировки. Это сохраняет корректность результата.</div><section id="trainingFormatZone" class="training-format-zone" aria-label="Формат тренировки"><article class="card setting-card" id="trainingFormatSetting"><div class="setting-head"><span class="eyebrow">ФОРМАТ ТРЕНИРОВКИ</span></div><div class="segmented three"><button class="choice workout-setting" id="timeMode" type="button">ВРЕМЯ</button><button class="choice workout-setting" id="roundMode" type="button">КРУГИ</button><button class="choice workout-setting" id="combinedMode" type="button">ВРЕМЯ + КРУГИ</button></div></article><div class="format-control-reveal" id="trainingTimeReveal"><article class="card setting-card" id="timeSetting"><div class="setting-head"><span class="eyebrow">ВРЕМЯ РАБОТЫ</span><small id="timeValue">20 минут</small></div><div class="segmented three"><button class="choice workout-setting" data-minutes="10" type="button">10 МИН</button><button class="choice workout-setting" data-minutes="20" type="button">20 МИН</button><button class="choice workout-setting" data-minutes="30" type="button">30 МИН</button></div><div class="setting-stepper workout-setting" aria-label="Настроить минуты"><button class="stepper-button" id="minutesMinus" type="button" aria-label="Уменьшить время">−</button><b class="stepper-value" id="minutesControlValue">20 мин</b><button class="stepper-button" id="minutesPlus" type="button" aria-label="Увеличить время">+</button></div></article></div><div class="format-control-reveal" id="trainingRoundReveal"><article class="card setting-card hidden" id="roundSetting"><div class="setting-head"><span class="eyebrow">КОЛИЧЕСТВО КРУГОВ</span><small id="roundValue">20 кругов</small></div><div class="segmented three"><button class="choice workout-setting" data-target="10" type="button">10</button><button class="choice workout-setting" data-target="20" type="button">20</button><button class="choice workout-setting" data-target="30" type="button">30</button></div><div class="setting-stepper workout-setting" aria-label="Настроить число кругов"><button class="stepper-button" id="targetMinus" type="button" aria-label="Уменьшить число кругов">−</button><b class="stepper-value" id="targetControlValue">20 кругов</b><button class="stepper-button" id="targetPlus" type="button" aria-label="Увеличить число кругов">+</button></div></article></div></section><article class="card setting-card" id="paceGuideSetting"><div class="setting-head"><span class="eyebrow">ОРИЕНТИР ТЕМПА</span><small>визуальные метки</small></div><div class="toggle-row pace-toggle"><div><b>Метки темпа на шкале</b><small id="paceGuideCopy">Визуальные засечки кругов на полосе времени (без звуковых сигналов).</small></div><label class="switch"><input class="workout-setting" id="paceGuidance" type="checkbox"><span class="slider"></span><span class="hidden">Включить метки темпа</span></label></div></article><article class="card setting-card builder-card" id="workoutBuilder"><div class="setting-head"><span class="eyebrow">НАСТРОИТЬ ТРЕНИРОВКУ</span></div><div class="composition-slots" id="compositionSlots"></div><div class="equipment-quick-wrap" id="planEquipmentQuick"></div><div class="pro-workout"><div><b id="proWorkoutMeta">Не сохранена</b></div><button class="control secondary workout-setting" id="runProWorkout" type="button">ОТКРЫТЬ</button></div><button class="pro-save workout-setting" id="saveProWorkout" type="button">СОХРАНИТЬ ТРЕНИРОВКУ</button><button class="control primary workout-setting start-plan-action" id="startPlanWorkout" type="button">НАЧАТЬ ТРЕНИРОВКУ</button></article></div><section class="training-head stage5-pro-only" aria-labelledby="trainingPlansTitle"><h2 id="trainingPlansTitle">Планы и шаблоны</h2></section><div id="programsContent"></div></section>
@@ -1877,6 +1879,7 @@ stage5SyncVisibility=function(){stage2BaseSyncVisibility();const settings=$('pro
     function ensureTelegramLibrary(){if(window.Telegram&&window.Telegram.WebApp)return Promise.resolve();return new Promise(resolve=>{try{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.async=true;s.onload=resolve;s.onerror=resolve;document.head.append(s)}catch(_){resolve()}})}
     function initTelegramWebApp(){
       const isTelegramEnv=()=>Boolean((window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)||/[?#&]tgWebApp(?:Data|Version|Platform)=/i.test(window.location.href));
+      if(isTelegramEnv())document.body.classList.add('cindy-tg-app');
       const tgWriteTimers={};
       const tgWriteChunkedImmediate=(cs,prefix,payload,updatedAt)=>{
         if(!cs||typeof cs.setItem!=='function')return;
@@ -2118,6 +2121,50 @@ stage5SyncVisibility=function(){stage2BaseSyncVisibility();const settings=$('pro
 <script id="cindy-plan-format-zone-runtime-v1">
   /* Plan 2.4: grouping runs after existing layout initialization; mode calculations remain in the existing renderSettings path. */
   (()=>{const sync=()=>{const zone=document.getElementById('trainingFormatZone');if(!zone)return;zone.dataset.mode=[...zone.querySelectorAll('.format-control-reveal > .setting-card:not(.hidden)')].map(card=>card.id).join('+')||'time'};window.__cindySyncTrainingFormatZone=sync;sync();})();
+</script>
+<script id="cindy-sticky-headers-morph-v1">
+  (()=>{
+    const HEAD_SEL = '.settings-head, .program-section-head, #progress > .section-title, #progressGoalSection > h2, #progressAnalytics .profile-section, #progressHistorySection > h2, .profile-head, #profileSettingsSection > h2';
+    const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const updateScreen = (screen) => {
+      if (!screen || screen.id === 'workout' || !screen.classList.contains('active')) return;
+      const topEdge = screen.getBoundingClientRect().top;
+      const headers = [...screen.querySelectorAll(HEAD_SEL)].filter(el => el.offsetParent !== null && !el.closest('.hidden'));
+      if (reduced()) {
+        headers.forEach(h => { h.style.opacity = ''; h.style.transform = ''; });
+        return;
+      }
+      for (let i = 0; i < headers.length; i++) {
+        const cur = headers[i];
+        const next = headers[i + 1];
+        const r = cur.getBoundingClientRect();
+        let opacity = 1;
+        let ty = 0;
+        let scale = 1;
+        if (next && r.top <= topEdge + 12) {
+          const nr = next.getBoundingClientRect();
+          const dist = nr.top - r.bottom;
+          if (dist < 36) {
+            const p = Math.max(0, Math.min(1, (36 - dist) / 36));
+            opacity = Math.max(0, 1 - p * 1.15);
+            ty = -10 * p;
+            scale = 1 - 0.025 * p;
+          }
+        }
+        cur.style.opacity = opacity < 0.99 ? opacity.toFixed(2) : '';
+        cur.style.transform = (ty !== 0 || scale !== 1) ? `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})` : '';
+      }
+    };
+    ['programs', 'progress', 'profile'].forEach((id) => {
+      const scr = document.getElementById(id);
+      if (!scr) return;
+      let raf = 0;
+      scr.addEventListener('scroll', () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => { raf = 0; updateScreen(scr); });
+      }, { passive: true });
+    });
+  })();
 </script>
 <script data-cindy-bootstrap="v3-domain" src="./coach_core_v3/coach_core_v3.js"></script>
 <script data-cindy-bootstrap="v3-infrastructure" src="./src/infrastructure/storage/coach_state_repository_v3.js"></script>
