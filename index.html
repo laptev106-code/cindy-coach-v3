@@ -2028,7 +2028,8 @@ stage5SyncVisibility=function(){stage2BaseSyncVisibility();const settings=$('pro
       else if(isTelegramEnv()&&typeof document!=='undefined'&&document.head)ensureTelegramLibrary().then(setup);
     }
     initTelegramWebApp();
-    const saveWorkoutButton=$('saveProWorkout');if(saveWorkoutButton&&!saveWorkoutButton.__cindySaveWorkoutBound){saveWorkoutButton.addEventListener('click',saveWorkoutAsProgram);saveWorkoutButton.__cindySaveWorkoutBound=true}renderAll({markers:true});if(session.status==='running'){notify('Тренировка восстановлена. Таймер продолжает отсчёт.');takeWakeLock();schedule()}else if(session.status==='paused')notify('Тренировка восстановлена на паузе.');
+    const saveWorkoutButton=$('saveProWorkout');if(saveWorkoutButton&&!saveWorkoutButton.__cindySaveWorkoutBound){saveWorkoutButton.addEventListener('click',saveWorkoutAsProgram);saveWorkoutButton.__cindySaveWorkoutBound=true}renderAll({markers:true});function resumeStoredWorkout(){if(session.status==='running'){notify('Тренировка восстановлена. Таймер продолжает отсчёт.');takeWakeLock();schedule()}else if(session.status==='paused')notify('Тренировка восстановлена на паузе.');}
+    window.addEventListener('cindy:v3-ready',resumeStoredWorkout,{once:true});
   })();
   </script>
 <script>

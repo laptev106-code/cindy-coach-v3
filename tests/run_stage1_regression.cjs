@@ -15,7 +15,8 @@ T('all declared JavaScript artifacts pass syntax check',()=>{
 T('every inline HTML script passes syntax check',()=>{
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
   const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match=>match[1]).filter(Boolean);
-  for(let i=0;i<scripts.length;i+=1){const temporary=path.join('/tmp',`cindy_stage1_inline_${i}.js`);fs.writeFileSync(temporary,scripts[i]);execFileSync(process.execPath,['--check',temporary],{stdio:'pipe'});}
+  const dir=fs.mkdtempSync(path.join(require('os').tmpdir(),'cindy-inline-'));
+  try { for(let i=0;i<scripts.length;i+=1){const temporary=path.join(dir,`cindy_stage1_inline_${i}.js`);fs.writeFileSync(temporary,scripts[i]);execFileSync(process.execPath,['--check',temporary],{stdio:'pipe'});} } finally { fs.rmSync(dir,{recursive:true,force:true}); }
 });
 T('program pack contains no reload call',()=>{const source=fs.readFileSync(path.join(root,'coach_core_v3/program_pack_v3.js'),'utf8');if(/location\.reload\s*\(/.test(source))throw Error('reload call present');});
 T('program pack uses explicit runtime boundary',()=>{const source=fs.readFileSync(path.join(root,'coach_core_v3/program_pack_v3.js'),'utf8');if(!/boundRuntime|options\.runtime/.test(source))throw Error('explicit runtime boundary missing');});

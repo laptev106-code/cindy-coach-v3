@@ -161,7 +161,7 @@ function connectCdp(targetUrl){
     assert.deepStrictEqual(initialBoundaries,{firstUp:true,lastDown:true},'up/down boundary controls are disabled');
     await evaluate(`document.querySelector('#programs .composition-row[data-composition-index="0"]')?.scrollIntoView({behavior:'instant',block:'center'})`);
     const screenshot=await cdp.call('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
-    const screenshotPath=path.resolve(root,'..','CINDY_POINT1_UNIFIED_ROW.png');fs.writeFileSync(screenshotPath,Buffer.from(screenshot.result.data,'base64'));
+    const screenshotPath=path.resolve(profile,'CINDY_POINT1_UNIFIED_ROW.png');fs.writeFileSync(screenshotPath,Buffer.from(screenshot.result.data,'base64'));
     await click('#programs .composition-row[data-composition-index="0"] .composition-move:last-child');
     await waitFor(()=>evaluate(`JSON.stringify(JSON.parse(localStorage.getItem('cindyCfg')||'{}').composition)===${JSON.stringify(JSON.stringify([beforeOrder.composition[1],beforeOrder.composition[0],...beforeOrder.composition.slice(2)]))}`),{label:'exercise reorder persisted'});
     const afterOrder=await evaluate(`(()=>{const c=JSON.parse(localStorage.getItem('cindyCfg')||'{}');return{composition:c.composition||[],target:c.target,longGoal:c.longGoal}})()`);

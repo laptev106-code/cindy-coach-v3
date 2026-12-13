@@ -173,7 +173,7 @@ function connectCdp(targetUrl){
 
     // Reload the disposable app normally so the persisted session passes through normalizeSession before timer completion.
     await cdp.call('Page.reload',{ignoreCache:true});
-    await waitFor(()=>evaluate(`window.CINDYAppRuntimeV3?.getSession?.()?.status==='running'&&window.CINDYAppRuntimeV3.getSession().rounds===1`),{timeout:20000,label:'ordinary active TIME session recovery after page reload'});
+    await waitFor(()=>evaluate(`window.CINDYBootstrapV3?.ready&&window.CINDYAppRuntimeV3?.getSession?.()?.status==='running'&&window.CINDYAppRuntimeV3.getSession().rounds===1`),{timeout:20000,label:'ordinary active TIME session recovery after page reload'});
     running=await evaluate(`(()=>{const s=window.CINDYAppRuntimeV3.getSession(),p=JSON.parse(localStorage.getItem('cindyActiveSession')||'null');return{session:s,persisted:p}})()`);
     for(const [label,session] of [['recovered runtime',running.session],['recovered persistence',running.persisted]]){
       assert.strictEqual(session.mode,'time',`${label} keeps TIME mode`);
