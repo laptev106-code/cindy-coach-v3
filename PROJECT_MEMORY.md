@@ -9,8 +9,9 @@
 - **Технологический стек:** 
   - Чистый **Vanilla JavaScript (ES6+)** и семантический HTML5/CSS3.
   - **Полное отсутствие внешних сборщиков и пакетных менеджеров:** никаких `npm install`, Webpack, Vite, Babel. Код исполняется непосредственно браузером.
-  - **Локальный запуск:** `START_CINDY_LITE.bat` (поднимает Python `http.server` на порту 8080: `http://127.0.0.1:8080/index.html`).
-- **Связанный специализированный навык:** `cindy-coach` (`C:\Users\Геннадий\.gemini\config\skills\cindy-coach\SKILL.md`).
+  - **Локальный запуск:** `START_CINDY_LITE.bat` или `py -m http.server 8080`.
+- **Документация для быстрого старта и процесса:** [`README.md`](README.md) и [`docs/DEVELOPMENT_PROCESS.md`](docs/DEVELOPMENT_PROCESS.md).
+- **Связанный специализированный навык:** `.agents/skills/cindy-coach/SKILL.md`.
 
 ---
 
@@ -18,7 +19,12 @@
 Приложение декомпозировано на строгие независимые слои (чистая архитектура без циклических зависимостей):
 
 ```
-index.html                              ← Корневой UI (CSS ~1900 строк, разметка экранов, inline-скрипты рантайма)
+README.md                               ← Главная точка входа в репозиторий (V3.4)
+docs/DEVELOPMENT_PROCESS.md             ← Регламент разработки, SHA-256 манифестов и сборки dist/
+index.html                              ← Корневая оболочка и рантайм UI (V3.4)
+styles/
+  base.css                              ← Каркас, сетка, safe-area и базовая типографика
+  theme.css                             ← 12 цветовых тем (Light/Dark), 3D-комната и шар
 coach_core_v3/
   coach_core_v3.js                      ← Чистое детерминированное ядро коуча (правила, адаптация, скоринг)
   coach_integration_v3.js               ← Мост между CoachCore и рантаймом браузера
@@ -31,14 +37,24 @@ src/
   application/
     coach/coach_application_service_v3.js
     program/program_service_v3.js
+    variety/variety_rotation_engine.js  ← Модуль ротации хватов и углов (Argon Matrix)
     workout/workout_history_service_v3.js
   infrastructure/
-    browser/feedback_v3.js              ← Звуковые сигналы и вибрация
+    browser/feedback_v3.js              ← Звуковые сигналы и вибрация (в т.ч. Telegram HapticFeedback)
     storage/local_storage_v3.js         ← Обёртка над localStorage
     storage/coach_state_repository_v3.js
     storage/coach_state_migration_v3.js ← Безопасная миграция схем (V2.8 → V3)
+    storage/program_meta_repository_v3.js
+    storage/repositories_v3.js
+  presentation/
+    components/leaf_components_v3.js
+    components/progress_visuals_v32.js  ← SVG-графики активности, сетка 28 дней и PNG-шаринг
+    navigation/screen_presenter_v3.js
+    navigation/screen_router_v3.js
+    screens/screen_hosts_v3.js
   composition/
     bootstrap_v3.js                     ← Финальная сборка и связывание модулей
+docs/archive/v30_history/               ← Архив исторических логов и отчётов V3.0 (Sep-Oct 2026)
 ```
 
 ---
@@ -55,11 +71,14 @@ src/
 
 ---
 
-## 4. Состояние тестов и верификация (Baseline)
-- Запуск тестов: `node tests/run_regression_tests.cjs`
-- **Текущий эталонный статус:** **22 PASS / 4 FAIL**
-- **Важно:** 4 падающих теста (`run_confirmed_ux_dom_tests.cjs`, `run_time_baseline_ui_runtime_tests.cjs`, `run_pace_guidance_dom_runtime_tests.cjs`, `run_inprocess_e2e.cjs`) вызваны **отсутствием установленного Chromium/Selenium в консольном окружении Node** (`CHROMIUM_BIN`), а не дефектами логики приложения. Это ожидаемое поведение.
-- Все модульные, интеграционные и приемочные тесты логики (102 acceptance кейса) проходят на **100% PASS**.
+## 4. Состояние тестов и верификация (Baseline 2026-12-13)
+- Запуск всех 26 сьютов с Chromium:
+  ```powershell
+  $env:CHROMIUM_BIN = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+  node tests/run_regression_tests.cjs
+  ```
+- **Текущий факт (проверено 2026-12-13):** **26 PASS / 0 FAIL** (все модульные, контрактные, интеграционные, 102 приёмочных теста ядра, `Release artifact integrity` и 4 браузерных CDP-теста проходят полностью).
+- Если запускать без `CHROMIUM_BIN`, 3 браузерных CDP-сьюта не смогут найти браузер (`Confirmed UX browser interactions`, `P0 TIME baseline UI/runtime`, `Plan pace-guidance DOM/runtime`).
 
 ---
 
@@ -89,3 +108,9 @@ src/
   - **Манифест Anti-AI Slop:** Зафиксирован строгий запрет на синтетический "AI-дизайн" (фиолетовые светящиеся блобы, плоские безжизненные карточки, стерильный Inter-only текст, микротекст 8–10px, одинаковые карточки без глубины).
   - **Тактическая спортивная эргономика:** Зона большого пальца (Thumb-Zone) для всех ключевых кнопок (Add Round, Pause, Stop), зоны клика $\ge 48\times 48$px, оптическая концентричность скруглений $R_{inner} = \max(4px, R_{outer} - P)$, Zero Layout Shift (CLS = 0) с `tabular-nums` на всех секундомерах и счетчиках, многослойные диффузные тени с физическим откликом `:active { transform: translateY(3px) scale(0.97); }`.
   - **Superpowers 7-Step Discipline & Ruflo Swarm:** Внедрен строгий инженерный пайплайн (Brief -> Architecture -> TDD First -> Surgical Edit -> Closed-Loop Verification -> Manifest Sync -> Human Summary) и роевая команда из 4 ролей (Product Designer, Senior Frontend, SecOps, QA).
+- **2026-12-12 — 2026-12-13 (Публичный релиз V3.2 → V3.4, TMA Hardening, 3D-сцена и порядок в репозитории):**
+  - **Вынос CSS и сборка `dist/`:** `styles/base.css` и `styles/theme.css` вынесены из `index.html`, убраны внешние шрифтовые CDN, добавлен `scripts/build_release_dist.py` для чистой статической сборки без тестов и черновиков.
+  - **Подготовка к Reels и Telegram Mini App:** добавлены `safeAreaInset` / `contentSafeAreaInset` (верхний клиренс под нативные кнопки Telegram), 4 КБ чанкинг для `Telegram.WebApp.CloudStorage`, диплинки `?startapp=novice|test10|classic`, оффлайн WebAudio clap/peak триггер, анонимная аналитика без cookies (`CINDYAnalyticsV3` / GoatCounter-ready), канал поддержки `@cindy_support_v3` и релей `scripts/cindy_support_bot_relay.py`.
+  - **V3.2 → V3.4 UI/UX и Pro-режим:** переработан 3-шаговый онбординг (RU/EN) и итоги RPE, добавлены SVG-графики активности 28 дней и PNG-карточки результата (`progress_visuals_v32.js`), 12-темная горизонтальная лента, унифицирован единый Pro-режим, улучшен эффект матового стекла (включая нижнюю панель), зафиксирован верхний топбар и кокпит тренировки со скруглённым диссолвом скролла.
+  - **3D-сфера `#cindyOrb`:** восстановлена интерактивная сфера и спроектирована следующая итерация студийного WebGL1/WAAPI рендера (`docs/CINDY_ORB_3D_MOTION_SPEC.md`).
+  - **Гигиена GitHub-репозитория:** создан корневой `README.md`, вынесен регламент `docs/DEVELOPMENT_PROCESS.md`, 18 устаревших логов V3.0 перемещены в `docs/archive/v30_history/`, а папка `scratch/` выведена из Git-индекса.

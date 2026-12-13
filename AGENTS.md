@@ -18,7 +18,9 @@
   - `src/infrastructure/`: Browser storage and feedback (`local_storage_v3.js`, `coach_state_repository_v3.js`, `feedback_v3.js`).
   - `src/presentation/`: UI components and screen routers (`screen_hosts_v3.js`, `screen_router_v3.js`).
   - `coach_core_v3/`: Deterministic mathematical coach algorithms (`coach_core_v3.js`, `program_pack_v3.js`, `coach_integration_v3.js`).
-  - `index.html`: Master presentation layer containing CSS tokens, layout structures, and runtime bindings.
+  - `index.html`: Master runtime shell, layout structures, localization (`RU/EN`), Telegram WebApp bridge, and interactive orchestrators.
+  - `styles/base.css` & `styles/theme.css`: Externalized layout/typography foundation, 12 color themes (light + dark), and 3D timer room styling.
+  - `docs/DEVELOPMENT_PROCESS.md`: Canonical step-by-step workflow, SHA-256 manifest sync, and `dist/` release pipeline.
 
 ---
 
@@ -116,7 +118,7 @@ When tackling complex features, the agent operates as a synchronized 4-role engi
 3. **SecOps & Data Security Lead:**
    - Enforces offline-first data safety, zero-leak localStorage structures, and Google GIS token memory-only isolation (Pattern C).
 4. **QA & Verification Engineer:**
-   - Enforces the regression baseline (22 PASS / 4 expected browser-only), prevents regressions in the 102 acceptance test matrix, and audits release manifests.
+   - Enforces the 26-suite regression baseline (`$env:CHROMIUM_BIN` enabled for the 4 Chromium runtime gates), protects the 102 acceptance test matrix, and audits release manifests (`scripts/update_release_manifests.py`, `scripts/build_release_dist.py`).
 
 ---
 
@@ -135,9 +137,11 @@ node tests\run_stage5_presentation_tests.cjs
 # 3. Acceptance Tests (102 Core Test Cases)
 node tests\run_v3_acceptance_tests.cjs
 
-# 4. Full Regression Suite (26 Suites)
+# 4. Full Regression Suite (26 Suites, including Chromium runtime gates)
+$env:CHROMIUM_BIN = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 node tests\run_regression_tests.cjs
 
-# 5. Manifest & Checksum Update
+# 5. Manifest & Checksum Update + Clean dist/ Bundle
 py scripts\update_release_manifests.py --regression-status PASS --zip-status PENDING
+py scripts\build_release_dist.py
 ```
