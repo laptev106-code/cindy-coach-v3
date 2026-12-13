@@ -248,7 +248,7 @@
     var uniforms = null;
     var initialized = false;
     var webglLost = false;
-    var webglReady = false;
+    var webglReady = false, webglAttempted = false;
     var rafId = 0;
     var lastNow = 0;
     var simTime = 0;
@@ -764,6 +764,11 @@
     }
 
     function ensureLoopState() {
+      var mode = getBodyMode();
+      if (initialized && !webglLost && !webglAttempted && !mode.off && !mode.sport) {
+        webglAttempted = true;
+        initWebGL();
+      }
       syncWebglBodyClass();
       if (shouldAnimateLoop()) {
         if (!rafId && typeof global.requestAnimationFrame === 'function') {
@@ -1061,8 +1066,6 @@
       curColor.rim = pal.rim.slice();
 
       measureLayout();
-      initWebGL();
-
       if (canvas && canvas.addEventListener) {
         canvas.addEventListener('webglcontextlost', function (e) {
           if (e && typeof e.preventDefault === 'function') e.preventDefault();
@@ -1071,7 +1074,8 @@
         });
         canvas.addEventListener('webglcontextrestored', function () {
           webglLost = false;
-          initWebGL();
+          webglReady = false;
+          webglAttempted = false;
           measureLayout();
           ensureLoopState();
         });
