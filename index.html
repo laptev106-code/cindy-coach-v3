@@ -1923,20 +1923,23 @@ stage5SyncVisibility=function(){stage2BaseSyncVisibility();const settings=$('pro
       };
       const setup=()=>{
         if(!window.Telegram||!window.Telegram.WebApp)return;
-        const tg=window.Telegram.WebApp;
-        try{
-          const hasStoredCfg=hadStoredConfigOnBoot;
-          tg.ready();tg.expand();
-          if(typeof tg.requestFullscreen==='function')tg.requestFullscreen();
-          if(typeof tg.disableVerticalSwipes==='function')tg.disableVerticalSwipes();
-          const syncSafeAreas=()=>{
-            try{
-              const topSafe=Number(tg.safeAreaInset&&tg.safeAreaInset.top)||0;
-              const topContent=Number(tg.contentSafeAreaInset&&tg.contentSafeAreaInset.top)||0;
-              document.documentElement.style.setProperty('--tg-safe-area-inset-top',`${topSafe}px`);
-              document.documentElement.style.setProperty('--tg-content-safe-area-inset-top',`${topContent}px`);
-            }catch(_){}
-          };
+          const tg=window.Telegram.WebApp;
+          try{
+            const hasStoredCfg=hadStoredConfigOnBoot;
+            if(isTelegramEnv()||(tg.platform&&tg.platform!=='unknown'))document.body.classList.add('cindy-tg-app');
+            tg.ready();tg.expand();
+            if(typeof tg.requestFullscreen==='function')tg.requestFullscreen();
+            if(typeof tg.disableVerticalSwipes==='function')tg.disableVerticalSwipes();
+            const syncSafeAreas=()=>{
+              try{
+                const topSafe=Number(tg.safeAreaInset&&tg.safeAreaInset.top)||0;
+                const topContent=Number(tg.contentSafeAreaInset&&tg.contentSafeAreaInset.top)||0;
+                document.documentElement.style.setProperty('--tg-safe-area-inset-top',`${topSafe}px`);
+                document.documentElement.style.setProperty('--tg-content-safe-area-inset-top',`${topContent}px`);
+                if(isTelegramEnv()||tg.isFullscreen||(tg.platform&&tg.platform!=='unknown'))document.body.classList.add('cindy-tg-app');
+                document.body.classList.toggle('cindy-tg-fullscreen',Boolean(tg.isFullscreen));
+              }catch(_){}
+            };
           const syncViewportAndNav=()=>{
             syncSafeAreas();
             window.requestAnimationFrame(()=>{
