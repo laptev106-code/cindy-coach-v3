@@ -166,6 +166,7 @@ function connectCdp(targetUrl){
     assert.strictEqual(running.session.v3Spec?.sessionPurpose,'BASELINE');
 
     // A deliberately synthetic QA lap is recorded only through the ordinary visible primary UI control.
+    await sleep(1100);
     await clickElement('#primaryAction');
     await waitFor(()=>evaluate(`window.CINDYAppRuntimeV3?.getSession?.()?.rounds===1`),{label:'one explicitly synthetic test-only UI lap'});
     running=await evaluate(`window.CINDYAppRuntimeV3.getSession()`);
