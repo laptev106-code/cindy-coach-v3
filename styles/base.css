@@ -1729,43 +1729,6 @@ html body[data-color-theme="glass"] :is(.exercise-total, .choice, .control.secon
   to { opacity: 0; transform: translate3d(0, -6px, 0); }
 }
 
-/* --- WORKOUT ORB CONCENTRIC LIVING WAVES --- */
-#workout .practice-card.is-live::before,
-#practiceCard.is-live::before {
-  display: block !important;
-  border: 1.5px solid var(--wave-color, rgba(255, 255, 255, 0.45)) !important;
-  background: radial-gradient(circle at 50% 50%, var(--wave-color-soft, rgba(255, 255, 255, 0.24)) 0%, color-mix(in srgb, var(--wave-color-soft, rgba(255,255,255,0.18)) 45%, transparent) 40%, transparent 74%) !important;
-  animation: kineticOrbLivingWaves 3.2s cubic-bezier(0.16, 0.8, 0.24, 1) infinite !important;
-}
-@keyframes kineticOrbLivingWaves {
-  0% {
-    transform: scale(0.85);
-    opacity: 0.90;
-    box-shadow: 0 0 0 0 var(--wave-color),
-                0 0 0 0 var(--wave-color-soft),
-                0 0 20px var(--hero-orb-glow);
-  }
-  32% {
-    opacity: 0.70;
-    box-shadow: 0 0 0 16px var(--wave-color),
-                0 0 0 34px var(--wave-color-soft),
-                0 0 38px var(--hero-orb-glow);
-  }
-  64% {
-    opacity: 0.38;
-    box-shadow: 0 0 0 36px var(--wave-color-soft),
-                0 0 0 60px color-mix(in srgb, var(--wave-color-soft) 40%, transparent),
-                0 0 54px var(--hero-orb-glow);
-  }
-  100% {
-    transform: scale(3.1);
-    opacity: 0;
-    box-shadow: 0 0 0 74px transparent,
-                0 0 0 108px transparent,
-                0 0 78px transparent;
-  }
-}
-
 /* --- PROGRESS ACTIVITY HEAD & COMPACT WORKOUT LOG SPACING --- */
 .progress-activity-head {
   display: flex !important;

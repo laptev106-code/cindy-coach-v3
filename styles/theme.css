@@ -1197,8 +1197,8 @@ body{font-size:16px}
     animation: cindyResumeBreathe 2.2s ease-in-out infinite alternate !important;
   }
   @keyframes cindyResumeBreathe {
-    0% { filter: brightness(1); }
-    100% { filter: brightness(1.08) drop-shadow(0 0 10px rgba(245, 158, 11, 0.45)); }
+    0% { opacity: 0.94; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.012); }
   }
 
   .action-deck.is-session-active.is-paused #roundButton {
@@ -1512,207 +1512,6 @@ body{font-size:16px}
     isolation: isolate !important;
   }
 
-  /* 2. Kinetic 3D Specular Sphere (Orb) */
-  body .workout-workarea .practice-card::after,
-  body[data-color-theme] .workout-workarea .practice-card::after,
-  #workout .practice-card::after,
-  #practiceCard::after {
-    content: "" !important;
-    display: block !important;
-    position: absolute !important;
-    width: 97px !important;
-    height: 97px !important;
-    top: 32px !important;
-    right: 18px !important;
-    bottom: auto !important;
-    left: auto !important;
-    border-radius: 50% !important;
-    border: none !important;
-    opacity: 0.98 !important;
-    z-index: 1 !important;
-    pointer-events: none !important;
-    background: var(--hero-orb-bg) !important;
-    box-shadow: inset -6px -8px 16px rgba(0, 0, 0, 0.65),
-                inset 4px 6px 10px rgba(255, 255, 255, 0.85),
-                0 0 32px var(--hero-orb-glow),
-                0 14px 28px rgba(0, 0, 0, 0.45) !important;
-    transform-origin: center center !important;
-    transform: none !important;
-    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.65s ease,
-                box-shadow 0.65s ease !important;
-    animation: kineticOrbFloat 4.6s ease-in-out infinite alternate !important;
-  }
-
-  @keyframes kineticOrbFloat {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(-4px); }
-  }
-
-  /* 3. Radiating Concentric Waves / Telemetry Rings (Rest State) */
-  body .workout-workarea .practice-card::before,
-  body[data-color-theme] .workout-workarea .practice-card::before,
-  #workout .practice-card::before,
-  #practiceCard::before {
-    content: "" !important;
-    display: block !important;
-    position: absolute !important;
-    width: 97px !important;
-    height: 97px !important;
-    top: 32px !important;
-    right: 18px !important;
-    bottom: auto !important;
-    left: auto !important;
-    border-radius: 50% !important;
-    pointer-events: none !important;
-    z-index: 0 !important;
-    transform-origin: center center !important;
-    border: 1px dashed var(--wave-color) !important;
-    opacity: 0.32 !important;
-    box-shadow: 0 0 25px var(--wave-color-soft), inset 0 0 19px var(--wave-color-soft) !important;
-    animation: gyroSpin 24s linear infinite !important;
-    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.65s ease,
-                border-color 0.5s ease,
-                box-shadow 0.65s ease !important;
-  }
-
-  @keyframes gyroSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  /* 4. Live Workout: Depth Recession & Continuous Depth Floating */
-  body .workout-workarea .practice-card.is-live::after,
-  body[data-color-theme] .workout-workarea .practice-card.is-live::after,
-  #workout .practice-card.is-live::after,
-  #practiceCard.is-live::after {
-    opacity: 0.95 !important;
-    animation: kineticOrbLiveDepth 3.6s ease-in-out infinite alternate !important;
-  }
-
-  @keyframes kineticOrbLiveDepth {
-    0% {
-      transform: translateY(0);
-      opacity: 0.92;
-      filter: drop-shadow(0 0 20px var(--hero-orb-glow)) brightness(1);
-      box-shadow: inset -6px -8px 16px rgba(0, 0, 0, 0.65),
-                  inset 4px 6px 10px rgba(255, 255, 255, 0.85),
-                  0 0 28px var(--hero-orb-glow),
-                  0 12px 24px rgba(0, 0, 0, 0.4);
-    }
-    50% {
-      transform: translateY(-3px);
-      opacity: 0.98;
-      filter: drop-shadow(0 0 32px var(--hero-orb-glow)) brightness(1.12);
-      box-shadow: inset -6px -8px 16px rgba(0, 0, 0, 0.6),
-                  inset 4px 6px 10px rgba(255, 255, 255, 0.95),
-                  0 0 40px var(--hero-orb-glow),
-                  0 14px 28px rgba(0, 0, 0, 0.45);
-    }
-    100% {
-      transform: translateY(1px);
-      opacity: 0.90;
-      filter: drop-shadow(0 0 18px var(--hero-orb-glow)) brightness(0.98);
-      box-shadow: inset -6px -8px 16px rgba(0, 0, 0, 0.7),
-                  inset 4px 6px 10px rgba(255, 255, 255, 0.8),
-                  0 0 24px var(--hero-orb-glow),
-                  0 10px 20px rgba(0, 0, 0, 0.4);
-    }
-  }
-
-  /* 5. Live Workout: Pleasant Soft Radiating Living Waves Pulsing Outward */
-  body .workout-workarea .practice-card.is-live::before,
-  body[data-color-theme] .workout-workarea .practice-card.is-live::before,
-  #workout .practice-card.is-live::before,
-  #practiceCard.is-live::before {
-    display: block !important;
-    border: 1.5px solid var(--wave-color) !important;
-    background: radial-gradient(circle, var(--wave-color-soft) 0%, transparent 70%) !important;
-    animation: kineticOrbLivingWaves 2.8s cubic-bezier(0.16, 0.8, 0.24, 1) infinite !important;
-  }
-
-  @keyframes kineticOrbLivingWaves {
-    0% {
-      transform: scale(0.85);
-      opacity: 0.85;
-      box-shadow: 0 0 0 0 var(--wave-color),
-                  0 0 16px var(--hero-orb-glow);
-    }
-    40% {
-      opacity: 0.55;
-      box-shadow: 0 0 0 23px var(--wave-color-soft),
-                  0 0 32px var(--hero-orb-glow);
-    }
-    75% {
-      opacity: 0.2;
-    }
-    100% {
-      transform: scale(2.89);
-      opacity: 0;
-      box-shadow: 0 0 0 59px transparent, 0 0 63px transparent;
-    }
-  }
-
-  /* 6. Paused State: Warm Amber Breathing Glow */
-  body .workout-workarea .practice-card.is-paused::after,
-  body[data-color-theme] .workout-workarea .practice-card.is-paused::after,
-  #workout .practice-card.is-paused::after,
-  #practiceCard.is-paused::after {
-    opacity: 0.88 !important;
-    transform: translateY(0) !important;
-    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #fed7aa 24%, #f59e0b 56%, #78350f 94%) !important;
-    box-shadow: inset -6px -8px 16px rgba(0, 0, 0, 0.65),
-                inset 4px 6px 10px rgba(255, 255, 255, 0.85),
-                0 0 34px rgba(245, 158, 11, 0.75),
-                0 14px 28px rgba(0, 0, 0, 0.5) !important;
-    animation: pausedOrbBreath 2.8s ease-in-out infinite alternate !important;
-  }
-  body .workout-workarea .practice-card.is-paused::before,
-  body[data-color-theme] .workout-workarea .practice-card.is-paused::before,
-  #workout .practice-card.is-paused::before,
-  #practiceCard.is-paused::before {
-    display: block !important;
-    transform: scale(1.15) !important;
-    border: 1px solid rgba(245, 158, 11, 0.35) !important;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 68%) !important;
-    box-shadow: 0 0 24px rgba(245, 158, 11, 0.22) !important;
-    animation: pausedHaloBreath 2.8s ease-in-out infinite alternate !important;
-  }
-
-  @keyframes pausedOrbBreath {
-    0% { transform: translateY(0); filter: brightness(0.95); opacity: 0.85; }
-    100% { transform: translateY(-2px); filter: brightness(1.10) drop-shadow(0 0 22px rgba(245, 158, 11, 0.7)); opacity: 1; }
-  }
-  @keyframes pausedHaloBreath {
-    0% { transform: scale(1.1); opacity: 0.35; }
-    100% { transform: scale(1.22); opacity: 0.65; }
-  }
-
-  /* 7. Add Round Kinetic Feedback Impulse: Organic Fluid Pulse */
-  body .workout-workarea .practice-card.ball-lap::after,
-  #workout .practice-card.ball-lap::after,
-  #practiceCard.ball-lap::after {
-    animation: ballLapReaction 460ms cubic-bezier(0.25, 1, 0.5, 1) both !important;
-  }
-  body .workout-workarea .practice-card.ball-lap::before,
-  #workout .practice-card.ball-lap::before,
-  #practiceCard.ball-lap::before {
-    animation: ballLapShockwave 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
-  }
-  @keyframes ballLapReaction {
-    0% { transform: translateY(0); filter: brightness(1); }
-    35% { transform: translateY(-3px); filter: brightness(1.35) drop-shadow(0 0 36px var(--hero-orb-glow)); }
-    70% { transform: translateY(1px); filter: brightness(1.12) drop-shadow(0 0 20px var(--hero-orb-glow)); }
-    100% { transform: translateY(0); filter: none; }
-  }
-  @keyframes ballLapShockwave {
-    0% { transform: scale(0.7); opacity: 0.85; box-shadow: 0 0 0 0 var(--wave-color); }
-    50% { opacity: 0.65; box-shadow: 0 0 0 32px var(--wave-color-soft); }
-    100% { transform: scale(3.36); opacity: 0; box-shadow: 0 0 0 74px transparent; }
-  }
-
   /* 8. Mobile Responsiveness */
   @media (max-width: 430px) {
     :root {
@@ -1746,37 +1545,6 @@ body{font-size:16px}
     }
     .action-deck.is-session-active #voiceAction .voice-label {
       font-size: 9.5px !important;
-    }
-    body .workout-workarea .practice-card::after,
-    body[data-color-theme] .workout-workarea .practice-card::after,
-    #workout .practice-card::after,
-    #practiceCard::after {
-      width: 86px !important;
-      height: 86px !important;
-      top: 32px !important;
-      right: 14px !important;
-    }
-    body .workout-workarea .practice-card::before,
-    body[data-color-theme] .workout-workarea .practice-card::before,
-    #workout .practice-card::before,
-    #practiceCard::before {
-      width: 86px !important;
-      height: 86px !important;
-      top: 32px !important;
-      right: 14px !important;
-    }
-  }
-
-  /* 9. Accessibility: Reduced Motion Invariance */
-  @media (prefers-reduced-motion: reduce) {
-    body .workout-workarea .practice-card::after,
-    body .workout-workarea .practice-card::before,
-    #workout .practice-card::after,
-    #workout .practice-card::before,
-    #practiceCard::after,
-    #practiceCard::before {
-      animation: none !important;
-      transition: none !important;
     }
   }
 
@@ -7053,127 +6821,10 @@ body{font-size:16px}
     transition: transform 190ms var(--ease-drawer), opacity 160ms var(--ease-out) !important;
   }
 
-  /* Hero Ball GPU 60/120fps Compositor (strict transform + opacity only; zero shadow/filter churn) */
-  @keyframes cindyGpuBallIdle {
-    0% { opacity: 0.72; transform: translate3d(0, 1px, 0) scale(0.975); }
-    100% { opacity: 0.84; transform: translate3d(-1px, -2px, 0) scale(1.035); }
-  }
-  @keyframes cindyGpuBallLive {
-    0% { opacity: 0.76; transform: translate3d(0, 1px, 0) scale(0.98); }
-    50% { opacity: 0.90; transform: translate3d(-1px, -3px, 0) scale(1.055); }
-    100% { opacity: 0.78; transform: translate3d(0, -1px, 0) scale(1.005); }
-  }
-  @keyframes cindyGpuBallPaused {
-    0% { opacity: 0.62; transform: translate3d(0, 1px, 0) scale(0.985); }
-    100% { opacity: 0.74; transform: translate3d(-1px, -1px, 0) scale(1.018); }
-  }
-  @keyframes cindyGpuBallStart {
-    0% { opacity: 0.45; transform: translate3d(0, 5px, 0) scale(0.84); }
-    48% { opacity: 0.96; transform: translate3d(-1px, -3px, 0) scale(1.10); }
-    100% { opacity: 0.78; transform: translate3d(0, 0, 0) scale(1); }
-  }
-  @keyframes cindyGpuBallResume {
-    0% { opacity: 0.60; transform: translate3d(0, 3px, 0) scale(0.92); }
-    52% { opacity: 0.92; transform: translate3d(-1px, -2px, 0) scale(1.07); }
-    100% { opacity: 0.78; transform: translate3d(0, 0, 0) scale(1); }
-  }
-  @keyframes cindyGpuBallLap {
-    0% { opacity: 0.78; transform: translate3d(0, 0, 0) scale(1); }
-    20% { opacity: 0.84; transform: translate3d(0, 1px, 0) scale(0.97); }
-    48% { opacity: 0.94; transform: translate3d(0, -2px, 0) scale(1.055); }
-    74% { opacity: 0.86; transform: translate3d(0, -1px, 0) scale(1.02); }
-    100% { opacity: 0.78; transform: translate3d(0, 0, 0) scale(1); }
-  }
-  @keyframes cindyGpuBallFinish {
-    0% { opacity: 0.78; transform: translate3d(0, 0, 0) scale(1); }
-    100% { opacity: 0.20; transform: translate3d(0, 2px, 0) scale(0.90); }
-  }
-  @keyframes cindyGpuHaloIdle {
-    0% { opacity: 0.42; transform: scale(0.93) translateZ(0); }
-    100% { opacity: 0.64; transform: scale(1.06) translateZ(0); }
-  }
-  @keyframes cindyGpuHaloLive {
-    0% { opacity: 0.48; transform: scale(0.92) translateZ(0); }
-    100% { opacity: 0.78; transform: scale(1.12) translateZ(0); }
-  }
-  @keyframes cindyGpuHaloPaused {
-    0% { opacity: 0.28; transform: scale(0.96) translateZ(0); }
-    100% { opacity: 0.44; transform: scale(1.03) translateZ(0); }
-  }
-  @keyframes cindyGpuHaloImpulse {
-    0% { opacity: 0.36; transform: scale(0.86) translateZ(0); }
-    44% { opacity: 0.88; transform: scale(1.22) translateZ(0); }
-    100% { opacity: 0.48; transform: scale(1) translateZ(0); }
-  }
-  @keyframes cindyGpuHaloFinish {
-    0% { opacity: 0.50; transform: scale(1) translateZ(0); }
-    100% { opacity: 0; transform: scale(0.84) translateZ(0); }
-  }
   @keyframes cindyAppleRecordPop {
     0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.96); }
     62% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.02); }
     100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  }
-
-  html body[data-color-theme] #workout .workout-workarea #practiceCard.practice-card::after,
-  html body:not([data-color-theme]) #workout .workout-workarea #practiceCard.practice-card::after {
-    filter: none !important;
-    will-change: transform, opacity !important;
-    box-shadow:
-      inset 11px 10px 17px color-mix(in srgb, var(--primary-ink, #ffffff) 22%, transparent),
-      inset -12px -13px 20px rgba(0, 0, 0, 0.34),
-      0 12px 24px rgba(0, 0, 0, 0.24) !important;
-  }
-  html body[data-color-theme] #workout .workout-workarea #practiceCard.practice-card::before,
-  html body:not([data-color-theme]) #workout .workout-workarea #practiceCard.practice-card::before {
-    border: 0 !important;
-    box-shadow: none !important;
-    filter: none !important;
-    will-change: transform, opacity !important;
-    background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--primary-a, #0297de) 30%, transparent) 0%, color-mix(in srgb, var(--primary-a, #0297de) 11%, transparent) 46%, transparent 72%) !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card:not(.is-live):not(.is-paused):not(.ball-lap):not(.ball-start):not(.ball-resume):not(.ball-finish)::after {
-    animation: cindyGpuBallIdle 5.2s ease-in-out infinite alternate !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card.is-live:not(.ball-lap):not(.ball-start):not(.ball-resume)::after {
-    animation: cindyGpuBallLive 2.8s ease-in-out infinite alternate !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card.is-paused:not(.ball-lap)::after {
-    animation: cindyGpuBallPaused 4.4s ease-in-out infinite alternate !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card.ball-start::after {
-    animation: cindyGpuBallStart 360ms var(--ease-out) both !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card.ball-resume::after {
-    animation: cindyGpuBallResume 300ms var(--ease-out) both !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card.ball-lap::after {
-    animation: cindyGpuBallLap 420ms var(--ease-out) both !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card.ball-finish::after {
-    animation: cindyGpuBallFinish 340ms var(--ease-out) both !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card:not(.is-live):not(.is-paused):not(.ball-lap):not(.ball-start):not(.ball-resume):not(.ball-finish)::before {
-    animation: cindyGpuHaloIdle 5.8s ease-in-out infinite alternate !important;
-  }
-  /* Living concentric waves pulsing outward during workout */
-  html body #workout .workout-workarea #practiceCard.practice-card.is-live:not(.ball-lap):not(.ball-start):not(.ball-resume)::before {
-    display: block !important;
-    border: 1.5px solid var(--wave-color, rgba(239, 134, 80, 0.45)) !important;
-    background: radial-gradient(circle, var(--wave-color-soft, rgba(239, 134, 80, 0.16)) 0%, transparent 70%) !important;
-    animation: kineticOrbLivingWaves 2.8s cubic-bezier(0.16, 0.8, 0.24, 1) infinite !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card.is-paused:not(.ball-lap)::before {
-    animation: cindyGpuHaloPaused 4.8s ease-in-out infinite alternate !important;
-  }
-  /* Expanding radiating shockwave rings on round click */
-  html body #workout .workout-workarea #practiceCard.practice-card:is(.ball-start, .ball-resume, .ball-lap)::before {
-    display: block !important;
-    border: 1.5px solid var(--wave-color, rgba(239, 134, 80, 0.65)) !important;
-    animation: ballLapShockwave 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
-  }
-  html body #workout .workout-workarea #practiceCard.practice-card.ball-finish::before {
-    animation: cindyGpuHaloFinish 360ms var(--ease-out) both !important;
   }
 
   /* GPU Timeline Track Fill (scaleX instead of width layout reflow) */
@@ -8331,7 +7982,9 @@ body{font-size:16px}
     letter-spacing: -.04em;
     font-variant-numeric: tabular-nums;
     color: var(--blue);
-    animation: cindyPrestartPop 260ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .prestart-digit.is-ticking {
+    animation: cindyPrestartPop 260ms cubic-bezier(.22, 1, .36, 1) both;
   }
 
   .prestart-comp {
@@ -9186,4 +8839,25 @@ body{font-size:16px}
     html body #cindyOrb .cindy-orb-wave {
       display: none !important;
     }
+  }
+
+  /* P0 Fix: Authoritative backdrop-filter disable for glassBlur=off and performanceMode=sport */
+  html body[data-glass-blur="off"] :is(.card, .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .profile-summary, .history-card, .template-card, #practiceCard, .practice-card, .exercise-total, .choice, .control.secondary, .top-icon, .nav .nav-inner, .result-sheet, .action-sheet, .feedback-sheet, .modal, .toast),
+  html body[data-glass-blur="off"][data-color-theme] :is(.card, .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .profile-summary, .history-card, .template-card, #practiceCard, .practice-card, .exercise-total, .choice, .control.secondary, .top-icon, .nav .nav-inner, .result-sheet, .action-sheet, .feedback-sheet, .modal, .toast),
+  html body[data-performance-mode="sport"] :is(.card, .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .profile-summary, .history-card, .template-card, #practiceCard, .practice-card, .exercise-total, .choice, .control.secondary, .top-icon, .nav .nav-inner, .result-sheet, .action-sheet, .feedback-sheet, .modal, .toast),
+  html body[data-performance-mode="sport"][data-color-theme] :is(.card, .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .profile-summary, .history-card, .template-card, #practiceCard, .practice-card, .exercise-total, .choice, .control.secondary, .top-icon, .nav .nav-inner, .result-sheet, .action-sheet, .feedback-sheet, .modal, .toast) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  html body[data-glass-blur="off"][data-color-theme="glass"] :is(.card:not(.practice-card), .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .history-card, .template-card, .result-sheet, .action-sheet, .feedback-sheet, .nav .nav-inner),
+  html body[data-performance-mode="sport"][data-color-theme="glass"] :is(.card:not(.practice-card), .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .history-card, .template-card, .result-sheet, .action-sheet, .feedback-sheet, .nav .nav-inner) {
+    background: #eef6fa !important;
+  }
+  html body.dark[data-glass-blur="off"][data-color-theme="glass"] :is(.card:not(.practice-card), .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .history-card, .template-card, .result-sheet, .action-sheet, .feedback-sheet, .nav .nav-inner),
+  html body.dark[data-performance-mode="sport"][data-color-theme="glass"] :is(.card:not(.practice-card), .setting-card, .coach-card, .workout-coach-brief, .idle-session-context, .profile-hero, .profile-stats-card, .progress-activity-card, .progress-visual-card, .history-card, .template-card, .result-sheet, .action-sheet, .feedback-sheet, .nav .nav-inner) {
+    background: #0b222d !important;
+  }
+  html body[data-glass-blur="off"][data-color-theme="glass"] #practiceCard.practice-card,
+  html body[data-performance-mode="sport"][data-color-theme="glass"] #practiceCard.practice-card {
+    background: linear-gradient(155deg, #103747 0%, #07202b 100%) !important;
   }
