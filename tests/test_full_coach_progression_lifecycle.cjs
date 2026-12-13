@@ -69,7 +69,7 @@ const service = serviceFactory.create({
     currentMode: () => cfg.mode,
     maxExercises: () => 4,
     equipment: () => cfg.equipment,
-    restrictions: () => ({}),
+    restrictions: () => cfg.userRestrictions || {},
     excludedExerciseIds: () => [],
     profileSnapshot: () => ({ age: 30, weightKg: 70 }),
     applyCoachPatch: p => { Object.assign(cfg, p); return true; }
@@ -108,6 +108,14 @@ const service = serviceFactory.create({
 
 console.log('=== STEP 1: Request and complete Baseline Test ===');
 currentTime = '2026-10-01T10:00:00.000Z';
+cfg.profile={equipmentConfigured:true};
+cfg.equipment.pullupBar=false;
+assert.equal(service.requestBaseline(10),false);
+cfg.equipment.pullupBar=true;
+cfg.userRestrictions={excludedExerciseIds:['push']};
+assert.equal(service.requestBaseline(10),false);
+delete cfg.userRestrictions;
+delete cfg.profile;
 assert.strictEqual(service.requestBaseline(10), true);
 assert.strictEqual(service.readiness().phase, 'NEEDS_BASELINE');
 assert.strictEqual(service.readiness().testPending, true);
@@ -145,6 +153,9 @@ assert.strictEqual(service.readiness().baselineCompleted, true);
 
 // Apply starter personalization if proposed
 currentTime = '2026-10-01T10:15:00.000Z';
+cfg.equipment.stableSupport=true;service.onEquipmentChange();
+assert.equal(service.currentOwnership(),'COACH');
+delete cfg.equipment.stableSupport;service.onEquipmentChange();
 const starterDerive = service.deriveDecision({ decisionNow: currentTime });
 console.log('Starter derive mode:', starterDerive.decisionMode, starterDerive.action ? starterDerive.action.type : 'none');
 if (starterDerive.decisionMode === 'ADAPT') {
@@ -199,6 +210,15 @@ for (let i = 0; i < workoutDays.length; i++) {
 
 console.log('=== STEP 3: Verify Coach Decision on Day 4 ===');
 currentTime = '2026-10-05T10:00:00.000Z';
+if(process.argv.includes('--gap')){
+ currentTime='2026-10-12T10:00:00.000Z';
+ assert.equal(service.deriveDecision().workoutSpec.sessionPurpose,'REENTRY');
+ assert(service.apply().ok);
+ const start=service.prepareForStart();
+ assert.equal(start.frozenSpec.sessionPurpose,'REENTRY');
+ assert.equal(start.sessionRuntime.plannedSeconds,420);
+ console.log('REENTRY PASS');process.exit(0);
+}
 global.__debugQualifying = true;
 const day4Readiness = service.readiness();
 console.log('Day 4 readiness:', day4Readiness);
@@ -217,11 +237,13 @@ assert(day4Decision.action, 'Coach must produce an adaptation action based on pe
 console.log('ADAPTATION CONFIRMED: Coach adapted workout to:', day4Decision.action);
 
 console.log('=== STEP 4: Apply Coach Adaptation ===');
-const beforePushCount = cfg.composition.find(x => (x.id || x.exerciseId) === 'push').count;
+const count = () => cfg.composition.find(x => (x.id || x.exerciseId) === day4Decision.action.exerciseId).count;
+const before = count();
 const applyResult = service.apply();
 assert.strictEqual(applyResult.ok, true);
-const afterPushCount = cfg.composition.find(x => (x.id || x.exerciseId) === 'push').count;
-console.log(`Push count changed from ${beforePushCount} to ${afterPushCount}!`);
-assert.strictEqual(afterPushCount, beforePushCount + 1);
+assert.equal(count(),before+1);
+assert.equal(applyResult.action.type,'increase_count');
+service.readiness();
+assert.equal(service.state().pendingIntervention.status,'APPLIED');
 console.log('ALL TESTS PASSED WITH 100% SUCCESS!');
 

@@ -339,7 +339,7 @@
         (result && Array.isArray(result.reasonCodes) && result.reasonCodes.includes('RESOLVE_LEVEL_B')) ||
         (result && result.workoutSpec && result.workoutSpec.provenance && result.workoutSpec.provenance.decisionQuestion === 'RESOLVE_LEVEL_B')
       );
-      if (isLevelBResolved && state.pendingIntervention && !String(state.pendingIntervention.status || '').startsWith('CLOSED_')) {
+      if (isLevelBResolved && state.pendingIntervention?.childRecordId && result.decisionStatus === 'VALID' && !String(state.pendingIntervention.status || '').startsWith('CLOSED_')) {
         state.pendingIntervention = {
           ...state.pendingIntervention,
           status: 'CLOSED_RESOLVED',
@@ -347,7 +347,7 @@
           closedAt: now
         };
         persistState();
-        const nextResult = core.derive(buildInput(now, { currentWorkoutOverride, historyOverride, baselineAuthorityOverride }));
+        const nextResult = result;
         lastDerived = nextResult;
         return clone(nextResult);
       }
@@ -377,7 +377,14 @@
       source: null
     });
 
+    const baselineCompatible = () => {
+      const cfg = configPort.currentConfig();
+      const excluded = configPort.restrictions()?.excludedExerciseIds || [];
+      return !(cfg.profile?.equipmentConfigured && configPort.equipment()?.pullupBar === false)
+        && !['pull','push','squat'].some(id => excluded.includes(id));
+    };
     const deriveBaselineTest = ({ decisionNow } = {}) => {
+      if (!baselineCompatible()) return null;
       if (state.baselineRecordId && !baselineRecord()) {
         clearUnverifiedBaseline();
         if (!baselineAuthorized()) return null;
@@ -561,6 +568,11 @@
           patch = { mode: spec.mode };
         }
       }
+      if (spec.sessionPurpose === 'REENTRY') {
+        patch = {mode:spec.mode,composition:runtimeCompositionFromSpec(spec.composition)};
+        if (spec.mode !== 'rounds') patch.minutes = spec.plannedSeconds / 60;
+        if (spec.mode !== 'time') patch.target = spec.targetRounds;
+      }
       if (!patch) return { ok: false, kind: 'unavailable' };
 
       const ok = configPort.applyCoachPatch(patch);
@@ -599,6 +611,7 @@
       const starterApply = Boolean(readinessState.phase === 'STARTER_READY' || (spec && spec.provenance && spec.provenance.decisionBranch === 'STARTER_PERSONALIZATION'));
       const levelBSupported = Boolean(intervention && ['COUNT', 'ROUNDS', 'DURATION', 'ORDER_CHANGE'].includes(intervention.interventionType));
       state.pendingIntervention = (!starterApply && levelBSupported) ? intervention : null;
+      state.confirmedReentry = spec.sessionPurpose==='REENTRY' ? spec.specId : null;
       markCoachOwned(spec, afterConfig);
       if (starterApply) state.starterApplied = true;
       persistState();
@@ -615,13 +628,15 @@
       // not a CoachCore adaptation lever or a normative WorkoutSpec field.
       const startConfig = configSnapshot();
       const baselineAuthorizedAtStart = baselineAuthorized();
-      const result = baselineAuthorizedAtStart ? deriveBaselineTest({ decisionNow: now }) : prepare({ decisionNow: now, persist: true });
+      const reentry = !baselineAuthorizedAtStart && currentOwnership()==='COACH' &&
+        state.preparedSpec?.sessionPurpose==='REENTRY' && state.confirmedReentry===state.preparedSpec.specId;
+      const result = reentry ? {workoutSpec:state.preparedSpec,application:{allowed:true}} : baselineAuthorizedAtStart ? deriveBaselineTest({ decisionNow: now }) : prepare({ decisionNow: now, persist: true });
       const frozenSpec = result && result.workoutSpec && (
         (result.application && result.application.allowed) ||
         (currentOwnership() === 'COACH' && result.workoutSpec.validation && result.workoutSpec.validation.valid)
       ) ? clone(result.workoutSpec) : null;
       if (!frozenSpec) return null;
-      if (!baselineAuthorizedAtStart) {
+      if (!baselineAuthorizedAtStart && !reentry) {
         // Adaptations require explicit user confirmation via apply(). Starting from Workout
         // without apply() must execute the athlete's configured workout cleanly with EXACT fidelity.
         const canonicalCurrent = relevantConfigSnapshot();
@@ -766,6 +781,7 @@
     const reconcileAfterFinish = latest => {
       if (!isEnabled()) return false;
       if (!latest || !latest.v3) return;
+      if (state.confirmedReentry) { state.confirmedReentry=null; persistState(); }
       if (latest.v3.sessionPurpose === 'BASELINE') {
         const endedBy = latest.v3.actualExecution && latest.v3.actualExecution.endedBy || latest.endedBy || '';
         const fidelity = latest.v3.executionFidelity || '';
@@ -902,6 +918,7 @@
       if (state.baselineRecordId && state.baselineCompletedAt && baselineRecord()) return false;
       const selectedMinutes = Number(minutes);
       if (!BASELINE_TEST_PROTOCOL.allowedMinutes.includes(selectedMinutes)) return false;
+      if (!baselineCompatible()) return false;
       state.baselineAuthority = true;
       state.baselineTestMinutes = selectedMinutes;
       state.starterApplied = false;
@@ -979,6 +996,12 @@
       currentOwnership,
       requestBaseline,
       clearBaselineAuthority,
+      onEquipmentChange() {
+        if (state.ownership !== 'COACH') return true;
+        state.appliedConfigFingerprint = configFingerprint();
+        state.preparedSpec = null;
+        return persistState();
+      },
       onBuilderMutation,
       disable,
       isFrozenSessionCoachOwned,

@@ -23,8 +23,8 @@
   const V3_CORE_VERSION = CORE.CORE_VERSION;
   const V3_SOURCE_HASH = '024608c9a30091d1d85105fea25dc28444f8b171fce890d313924b07f0a6f046';
   const V3_BUILD_HASH = 'ef69c3217fb2b123cfc631483f3bc331df145a7eed5e9feeb1ec3c9734c49a04';
-  const V3_RELEASE_SOURCE_HASH = 'fad207bf7410d9a058b9968987a738cb9b2ad1a81935fab2fed3060d158735d7';
-  const V3_RELEASE_BUILD_HASH = '72271d18584bcfe9ddab44718b5abc8e2f718d31388fb4e66536edf992a2ac48';
+  const V3_RELEASE_SOURCE_HASH = 'd3a1493165479bf4f06eab51744ff85c5359f712c06d958bfd6bc824fc0d525b';
+  const V3_RELEASE_BUILD_HASH = '60758eaec103a5d60eb25cb8ba2265034ca0d99372669750a3193df709624a98';
 
   const clone = value => {
     if (value == null) return value;
@@ -292,6 +292,7 @@
     algorithmVersion: V3_CORE_VERSION,
     bindRuntime,
     onConfigMutation,
+    onEquipmentChange: () => service.onEquipmentChange(),
     fingerprint: result => service.fingerprint(result),
     onPreferenceChange,
     apply: (expectedFingerprint = null) => isCoachEnabled() ? service.apply({ expectedFingerprint }) : { ok: false, kind: 'disabled' },
